@@ -57,7 +57,7 @@ const NeverHaveIEverGame: React.FC<Props> = ({ navigation }) => {
   };
 
   const showNewStatement = () => {
-    const statement = getRandomContent(selectedMode?.id || 'original', usedStatementIds);
+    const statement = getRandomContent(selectedMode?.id || 'Normal', usedStatementIds);
     setCurrentStatement(statement);
     setUsedStatementIds(prev => [...prev, statement.id]);
     animateFade();

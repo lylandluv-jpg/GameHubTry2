@@ -36,7 +36,7 @@ export default function InfoVsInfoxRulesScreen() {
   }, []);
 
   const handleNext = () => {
-    router.push('/info-vs-infox' as any);
+    router.push('/info-vs-infox-setup' as any);
   };
 
   return (

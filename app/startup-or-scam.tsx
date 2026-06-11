@@ -13,45 +13,48 @@ import {
 import { useRouter } from 'expo-router';
 import { theme } from '../src/systems/ThemeSystem';
 import AnimatedButton from '../src/components/AnimatedButton';
-
-/* ---------------- DATA ---------------- */
-
-const DATA = [
-  { id: 1, statement: "A Wi-Fi connected tray that sits in your fridge and texts you when you are running low on eggs.", isReal: true, answer: "REAL START-UP. The Quirky Egg Minder. It really existed. It really cost $70." },
-  { id: 2, statement: "An app that lets you pay to control a real human being who walks around a city with a GoPro strapped to their chest.", isReal: true, answer: "REAL START-UP. Human Uber (or ChameleonMask)." },
-  { id: 3, statement: "A 'Smart Candle' that uses AI to release different scents depending on the mood of the music you are playing.", isReal: false, answer: "FICTION. Smart scents exist, but this product does not." },
-  { id: 4, statement: "A $400 machine that squeezes juice out of plastic packets.", isReal: true, answer: "REAL START-UP. Juicero. $120M raised. You could squeeze the bags by hand." },
-  { id: 5, statement: "A dating app only for people with 700+ credit scores.", isReal: true, answer: "REAL START-UP. Credit Score Dating existed." },
-  { id: 6, statement: "A service that ships live ladybugs to your enemies.", isReal: true, answer: "REAL START-UP. You can legally mail ladybugs." },
-  { id: 7, statement: "A Bluetooth fork that vibrates if you eat too fast.", isReal: true, answer: "REAL START-UP. The HAPIfork." },
-  { id: 8, statement: "'Tinder for Toddlers' to arrange playdates.", isReal: false, answer: "FICTION. This was a parody." },
-  { id: 9, statement: "A luxury brand selling unfiltered 'Raw Water' for $60.", isReal: true, answer: "REAL START-UP. Live Water." },
-  { id: 10, statement: "A smart rock that glows when the stock market crashes.", isReal: false, answer: "FICTION. Thankfully." },
-  { id: 11, statement: "An app called Rumblr that matches people for fistfights.", isReal: false, answer: "FICTION. A viral hoax." },
-  { id: 12, statement: "A wristband that shocks you out of bad habits.", isReal: true, answer: "REAL START-UP. Pavlok." },
-  { id: 13, statement: "A blockchain toaster that mines crypto.", isReal: false, answer: "FICTION. For now." },
-  { id: 14, statement: "A service selling reservations in heaven.", isReal: true, answer: "REAL (AND A SCAM). This site actually existed." },
-  { id: 15, statement: "An app sold for $999 that did nothing but show a red gem.", isReal: true, answer: "REAL START-UP. 'I Am Rich'." },
-];
+import { useGameSession } from '../src/systems/GameSessionContext';
+import { getRandomItems, StartupOrScamContent } from '../src/games/startup-or-scam/content';
 
 const { width, height } = Dimensions.get('window');
 
+const PACKS = [
+  { id: 'classic', name: 'Classic Startups' },
+  { id: 'tech-gadgets', name: 'Tech Gadgets' },
+  { id: 'health', name: 'Health & Wellness' },
+  { id: 'ai-future', name: 'AI & Future' },
+  { id: 'weird-wild', name: 'Weird & Wild' },
+];
+
+type Stage = "CATEGORY_SELECT" | "INTRO" | "GAME" | "END";
+
 export default function StartupOrScamGame() {
   const router = useRouter();
-  const [stage, setStage] = useState("INTRO"); // INTRO, GAME, END
+  const { selectedCategories } = useGameSession();
+  const [stage, setStage] = useState<Stage>("CATEGORY_SELECT");
+  const [selectedPack, setSelectedPack] = useState<string | null>(null);
+  const [data, setData] = useState<StartupOrScamContent[]>([]);
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [timeLeft, setTimeLeft] = useState(15);
 
-  // Animations
   const introAnim = useRef(new Animated.Value(0)).current;
   const timerWidthAnim = useRef(new Animated.Value(1)).current;
   const backgroundFlashAnim = useRef(new Animated.Value(0)).current;
   const cardAnim = useRef(new Animated.Value(0)).current;
 
-  /* ---------- INTRO ---------- */
+  useEffect(() => {
+    if (selectedCategories && selectedCategories.length > 0) {
+      const pack = selectedCategories[0];
+      setSelectedPack(pack);
+      const gameData = getRandomItems([pack], 5);
+      setData(gameData);
+      setStage("INTRO");
+    }
+  }, [selectedCategories]);
+
   useEffect(() => {
     if (stage === "INTRO") {
       Animated.timing(introAnim, {
@@ -76,7 +79,6 @@ export default function StartupOrScamGame() {
     return () => clearTimeout(t);
   }, [timeLeft, revealed, stage]);
 
-  // Timer bar animation
   useEffect(() => {
     Animated.timing(timerWidthAnim, {
       toValue: timeLeft / 15,
@@ -109,29 +111,26 @@ export default function StartupOrScamGame() {
 
   const answer = (choice: boolean) => {
     if (revealed) return;
-    const currentCard = DATA[index];
+    const currentCard = data[index];
     reveal(currentCard.isReal === choice);
   };
 
   const next = () => {
-    // Swipe animation
     Animated.timing(cardAnim, {
       toValue: -width,
       duration: 200,
       useNativeDriver: true
     }).start(() => {
-      // Reset state
       setRevealed(false);
       setIsCorrect(null);
       setTimeLeft(15);
 
-      if (index === DATA.length - 1) {
+      if (index === data.length - 1) {
         setStage("END");
       } else {
         setIndex((i) => i + 1);
       }
 
-      // Smoothly animate card back to position
       Animated.spring(cardAnim, {
         toValue: 0,
         useNativeDriver: true,
@@ -142,6 +141,35 @@ export default function StartupOrScamGame() {
   };
 
   /* ---------- RENDER ---------- */
+
+  const selectedPackName = PACKS.find(p => p.id === selectedPack)?.name || 'Category';
+
+  if (stage === "CATEGORY_SELECT") {
+    return (
+      <View style={styles.container}>
+        <View style={styles.categoryContainer}>
+          <Text style={styles.categoryTitle}>Choose a Category</Text>
+          <Text style={styles.categorySubtitle}>Select one category to play</Text>
+          <View style={styles.categoryList}>
+            {PACKS.map((pack) => (
+              <TouchableOpacity
+                key={pack.id}
+                style={styles.categoryItem}
+                onPress={() => {
+                  setSelectedPack(pack.id);
+                  const gameData = getRandomItems([pack.id], 5);
+                  setData(gameData);
+                  setStage("INTRO");
+                }}
+              >
+                <Text style={styles.categoryItemText}>{pack.name}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+      </View>
+    );
+  }
 
   if (stage === "INTRO") {
     return (
@@ -168,9 +196,9 @@ export default function StartupOrScamGame() {
 
   if (stage === "END") {
     const verdict =
-      score <= 5
+      score <= 2
         ? "You just lost your life savings on a rug pull. 💸"
-        : score <= 10
+        : score <= 4
         ? "You are a decent Angel Investor. 📈"
         : "You are the next Elon Musk. 🚀";
 
@@ -178,12 +206,16 @@ export default function StartupOrScamGame() {
       <View style={styles.container}>
         <View style={styles.endContainer}>
           <Text style={styles.endTitle}>Investment Return</Text>
-          <Text style={styles.scoreText}>{score} <Text style={styles.scoreTotal}>/ {DATA.length}</Text></Text>
+          <Text style={styles.scoreText}>{score} <Text style={styles.scoreTotal}>/ {data.length}</Text></Text>
           <Text style={styles.verdictText}>{verdict}</Text>
 
           <AnimatedButton
             title="Restart Pitch"
             onPress={() => {
+              if (selectedPack) {
+                const gameData = getRandomItems([selectedPack], 5);
+                setData(gameData);
+              }
               setIndex(0);
               setScore(0);
               setStage("GAME");
@@ -198,113 +230,119 @@ export default function StartupOrScamGame() {
     );
   }
 
-  return (
+return (
     <View style={styles.container}>
-      {/* BACKGROUND FLASH */}
-      <Animated.View
-        pointerEvents="none"
-        style={[
-          styles.flashOverlay,
-          {
-            backgroundColor: isCorrect ? '#00E676' : '#FF4D4D',
-            opacity: backgroundFlashAnim
-          }
-        ]}
-      />
+      {data.length === 0 ? (
+        <Text style={styles.introText}>Loading...</Text>
+      ) : (
+        <>
+          {/* BACKGROUND FLASH */}
+          <Animated.View
+            pointerEvents="none"
+            style={[
+              styles.flashOverlay,
+              {
+                backgroundColor: isCorrect ? '#00E676' : '#FF4D4D',
+                opacity: backgroundFlashAnim
+              }
+            ]}
+          />
 
-      {/* TIMER BAR */}
-      <View pointerEvents="none" style={styles.timerBar}>
-        <Animated.View
-          style={[
-            styles.timerFill,
-            {
-              width: timerWidthAnim.interpolate({
-                inputRange: [0, 1],
-                outputRange: ['0%', '100%']
-              }),
-              backgroundColor: timeLeft < 5 ? '#FF4D4D' : '#00E676'
-            }
-          ]}
-        />
-      </View>
-
-      {/* CARD */}
-      <View style={styles.cardContainer}>
-        <Animated.View
-          pointerEvents="box-none"
-          style={[
-            styles.card,
-            {
-              transform: [{ translateX: cardAnim }]
-            }
-          ]}
-        >
-          {/* Header */}
-          <View style={styles.cardHeader}>
-            <Text style={styles.cardHeaderText}>PITCH DECK {index + 1}/{DATA.length}</Text>
-            <Text style={styles.timerText}>⏱️ {timeLeft}s</Text>
+          {/* TIMER BAR */}
+          <View pointerEvents="none" style={styles.timerBar}>
+            <Animated.View
+              style={[
+                styles.timerFill,
+                {
+                  width: timerWidthAnim.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: ['0%', '100%']
+                  }),
+                  backgroundColor: timeLeft < 5 ? '#FF4D4D' : '#00E676'
+                }
+              ]}
+            />
           </View>
 
-          {/* Content */}
-          <View style={styles.cardContent}>
-            <View style={styles.ideaIcon}>
-              <Text style={styles.lightningEmoji}>⚡</Text>
-            </View>
-            <Text style={styles.ideaLabel}>THE IDEA</Text>
-            <Text style={styles.statementText}>"{DATA[index].statement}"</Text>
-          </View>
+          {/* CARD */}
+          <View style={styles.cardContainer}>
+            <Animated.View
+              pointerEvents="box-none"
+              style={[
+                styles.card,
+                {
+                  transform: [{ translateX: cardAnim }]
+                }
+              ]}
+            >
+              {/* Header */}
+              <View style={styles.cardHeader}>
+                <Text style={styles.cardHeaderText}>PITCH DECK {index + 1}/{data.length}</Text>
+                <Text style={styles.timerText}>⏱️ {timeLeft}s</Text>
+              </View>
 
-          {/* Footer / Interaction */}
-          <View style={styles.cardFooter}>
-            {revealed ? (
-              <View style={styles.revealContainer}>
-                <View style={[
-                  styles.resultBox,
-                  { borderColor: isCorrect ? '#00E676' : '#FF4D4D' }
-                ]}>
-                  <Text style={[
-                    styles.resultText,
-                    { color: isCorrect ? '#00E676' : '#FF4D4D' }
-                  ]}>
-                    {isCorrect ? '✅ CORRECT' : '❌ WRONG'}
-                  </Text>
-                  <Text style={styles.answerText}>{DATA[index].answer}</Text>
+              {/* Content */}
+              <View style={styles.cardContent}>
+                <View style={styles.ideaIcon}>
+                  <Text style={styles.lightningEmoji}>⚡</Text>
                 </View>
-
-                <Text style={styles.continueText}>Tap to continue</Text>
-
-                <TouchableOpacity
-                  style={styles.tapButton}
-                  onPress={next}
-                  activeOpacity={0.7}
-                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                >
-                  <Text style={styles.tapButtonText}>Continue</Text>
-                </TouchableOpacity>
+                <Text style={styles.ideaLabel}>{selectedPackName}</Text>
+                <Text style={styles.statementText}>"{data[index].statement}"</Text>
               </View>
-            ) : (
-              <View style={styles.buttonContainer}>
-                <TouchableOpacity
-                  style={[styles.answerButton, styles.realButton]}
-                  onPress={() => answer(true)}
-                  activeOpacity={0.7}
-                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                >
-                  <Text style={styles.answerButtonText}>🦄 REAL START-UP</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[styles.answerButton, styles.scamButton]}
-                  onPress={() => answer(false)}
-                  activeOpacity={0.7}
-                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                >
-                  <Text style={styles.answerButtonText}>🤡 SCAM / FICTION</Text>
-                </TouchableOpacity>
+
+              {/* Footer / Interaction */}
+              <View style={styles.cardFooter}>
+                {revealed ? (
+                  <View style={styles.revealContainer}>
+                    <View style={[
+                      styles.resultBox,
+                      { borderColor: isCorrect ? '#00E676' : '#FF4D4D' }
+                    ]}>
+                      <Text style={[
+                        styles.resultText,
+                        { color: isCorrect ? '#00E676' : '#FF4D4D' }
+                      ]}>
+                        {isCorrect ? '✅ CORRECT' : '❌ WRONG'}
+                      </Text>
+                      <Text style={styles.answerText}>{data[index].answer}</Text>
+                    </View>
+
+                    <Text style={styles.continueText}>Tap to continue</Text>
+
+                    <TouchableOpacity
+                      style={styles.tapButton}
+                      onPress={next}
+                      activeOpacity={0.7}
+                      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                    >
+                      <Text style={styles.tapButtonText}>Continue</Text>
+                    </TouchableOpacity>
+                  </View>
+                ) : (
+                  <View style={styles.buttonContainer}>
+                    <TouchableOpacity
+                      style={[styles.answerButton, styles.realButton]}
+                      onPress={() => answer(true)}
+                      activeOpacity={0.7}
+                      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                    >
+                      <Text style={styles.answerButtonText}>🦄 REAL START-UP</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.answerButton, styles.scamButton]}
+                      onPress={() => answer(false)}
+                      activeOpacity={0.7}
+                      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                    >
+                      <Text style={styles.answerButtonText}>🤡 SCAM / FICTION</Text>
+                    </TouchableOpacity>
+                  </View>
+                )}
               </View>
-            )}
+            </Animated.View>
           </View>
-        </Animated.View>
-      </View>
+        </>
+      )}
     </View>
   );
 }
@@ -520,5 +558,42 @@ const styles = StyleSheet.create({
     color: '#FFFFFF60',
     fontSize: 14,
     fontWeight: 'bold'
+  },
+  categoryContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20
+  },
+  categoryTitle: {
+    color: '#FFFFFF',
+    fontSize: 28,
+    fontWeight: '900',
+    marginBottom: 8,
+    textAlign: 'center'
+  },
+  categorySubtitle: {
+    color: '#FFFFFF60',
+    fontSize: 16,
+    marginBottom: 32,
+    textAlign: 'center'
+  },
+  categoryList: {
+    width: '100%',
+    maxWidth: 400,
+    gap: 12
+  },
+  categoryItem: {
+    backgroundColor: '#1B1B26',
+    padding: 20,
+    borderRadius: 16,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#FFFFFF20'
+  },
+  categoryItemText: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '600'
   }
 });

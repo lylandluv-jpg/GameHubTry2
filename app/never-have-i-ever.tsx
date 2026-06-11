@@ -245,11 +245,10 @@ export default function NeverHaveIEverGame() {
   }, [selectedMode]);
 
   const initializeDeck = () => {
-    const modeId = selectedMode?.id || 'original';
+    const modeId = selectedMode?.id || 'Normal';
     const allStatements: (NeverHaveIEverContent & { gradient?: string[] })[] = [];
-    
-    // Get statements from selected packs (for now, use the selected mode)
-    const content = statements[modeId] || statements['original'];
+
+    const content = statements[modeId] || statements['Normal'];
     content.forEach(stmt => {
       allStatements.push({
         ...stmt,
@@ -257,9 +256,10 @@ export default function NeverHaveIEverGame() {
       });
     });
 
-    // Shuffle deck
+    // Pick 20 random statements from the selected category
     const shuffled = [...allStatements].sort(() => Math.random() - 0.5);
-    setDeck(shuffled);
+    const selected = shuffled.slice(0, 20);
+    setDeck(selected);
     setUsedIds([]);
     setGameOver(false);
   };

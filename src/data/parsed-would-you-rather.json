@@ -1,0 +1,2290 @@
+{
+  "categories": [
+    "normal",
+    "kids",
+    "teens",
+    "party",
+    "hot",
+    "extreme",
+    "disgusting"
+  ],
+  "content": {
+    "normal": [
+      {
+        "id": "wyr_normal_1",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "laugh every time you’re nervous",
+        "optionB": "sneeze every time you lie"
+      },
+      {
+        "id": "wyr_normal_2",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "trip in public",
+        "optionB": "wave back at someone who wasn’t waving at you"
+      },
+      {
+        "id": "wyr_normal_3",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always forget names",
+        "optionB": "always forget faces"
+      },
+      {
+        "id": "wyr_normal_4",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "spill a drink on yourself",
+        "optionB": "drop food on your clothes"
+      },
+      {
+        "id": "wyr_normal_5",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "laugh at the wrong moment",
+        "optionB": "cry during a comedy movie"
+      },
+      {
+        "id": "wyr_normal_6",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "have your phone battery die at 1%",
+        "optionB": "lose your charger forever"
+      },
+      {
+        "id": "wyr_normal_7",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "accidentally send a text to the wrong person",
+        "optionB": "post it publicly"
+      },
+      {
+        "id": "wyr_normal_8",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always be 10 minutes late",
+        "optionB": "20 minutes early"
+      },
+      {
+        "id": "wyr_normal_9",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "forget why you walked into a room",
+        "optionB": "forget what day it is"
+      },
+      {
+        "id": "wyr_normal_10",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "hiccup loudly forever",
+        "optionB": "burp after every sentence"
+      },
+      {
+        "id": "wyr_normal_11",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "have to sing everything you say",
+        "optionB": "dance everywhere you go"
+      },
+      {
+        "id": "wyr_normal_12",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "laugh like a cartoon character",
+        "optionB": "sneeze like a dinosaur"
+      },
+      {
+        "id": "wyr_normal_13",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "wear mismatched socks forever",
+        "optionB": "clothes inside out forever"
+      },
+      {
+        "id": "wyr_normal_14",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "have a constant awkward smile",
+        "optionB": "a dramatic eye roll"
+      },
+      {
+        "id": "wyr_normal_15",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always talk too loud",
+        "optionB": "always whisper"
+      },
+      {
+        "id": "wyr_normal_16",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "accidentally like an old photo",
+        "optionB": "comment on it"
+      },
+      {
+        "id": "wyr_normal_17",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "forget your phone at home",
+        "optionB": "forget your wallet"
+      },
+      {
+        "id": "wyr_normal_18",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "spill a secret",
+        "optionB": "spill a drink at a party"
+      },
+      {
+        "id": "wyr_normal_19",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "trip on stage",
+        "optionB": "forget your lines completely"
+      },
+      {
+        "id": "wyr_normal_20",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always smell popcorn",
+        "optionB": "always smell soap"
+      },
+      {
+        "id": "wyr_normal_21",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "laugh at your own jokes",
+        "optionB": "never laugh at jokes again"
+      },
+      {
+        "id": "wyr_normal_22",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "have cartoon sound effects follow you",
+        "optionB": "theme music play when you enter"
+      },
+      {
+        "id": "wyr_normal_23",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always type with autocorrect off",
+        "optionB": "have autocorrect change everything"
+      },
+      {
+        "id": "wyr_normal_24",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "be bad at texting",
+        "optionB": "bad at talking in person"
+      },
+      {
+        "id": "wyr_normal_25",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "have to wear pajamas everywhere",
+        "optionB": "dress fancy everywhere"
+      },
+      {
+        "id": "wyr_normal_26",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "accidentally call your teacher “mom”",
+        "optionB": "your parent “sir”"
+      },
+      {
+        "id": "wyr_normal_27",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "eat dessert before every meal",
+        "optionB": "never eat dessert again"
+      },
+      {
+        "id": "wyr_normal_28",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always forget lyrics",
+        "optionB": "always sing them confidently wrong"
+      },
+      {
+        "id": "wyr_normal_29",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "have a phone that only works at night",
+        "optionB": "only during the day"
+      },
+      {
+        "id": "wyr_normal_30",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "laugh during serious talks",
+        "optionB": "yawn during exciting moments"
+      },
+      {
+        "id": "wyr_normal_31",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "drop your phone face-down",
+        "optionB": "drop food butter-side down"
+      },
+      {
+        "id": "wyr_normal_32",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "have super slow internet",
+        "optionB": "super loud notifications"
+      },
+      {
+        "id": "wyr_normal_33",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always overthink texts",
+        "optionB": "always reply instantly"
+      },
+      {
+        "id": "wyr_normal_34",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "wear socks in the shower",
+        "optionB": "step on a wet floor in socks"
+      },
+      {
+        "id": "wyr_normal_35",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "accidentally send a voice note",
+        "optionB": "a screenshot"
+      },
+      {
+        "id": "wyr_normal_36",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "forget passwords daily",
+        "optionB": "forget birthdays yearly"
+      },
+      {
+        "id": "wyr_normal_37",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "talk in rhymes",
+        "optionB": "sing randomly"
+      },
+      {
+        "id": "wyr_normal_38",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "laugh silently and shake",
+        "optionB": "laugh super loud"
+      },
+      {
+        "id": "wyr_normal_39",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "have a phone that autocorrects to embarrassing words",
+        "optionB": "emojis"
+      },
+      {
+        "id": "wyr_normal_40",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always be hungry",
+        "optionB": "always be sleepy"
+      },
+      {
+        "id": "wyr_normal_41",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "spill food during a date",
+        "optionB": "trip while walking away"
+      },
+      {
+        "id": "wyr_normal_42",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "have to clap after every sentence",
+        "optionB": "nod dramatically"
+      },
+      {
+        "id": "wyr_normal_43",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "accidentally wear slippers outside",
+        "optionB": "shoes inside"
+      },
+      {
+        "id": "wyr_normal_44",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "be photobombed",
+        "optionB": "blink in every photo"
+      },
+      {
+        "id": "wyr_normal_45",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always forget where you parked",
+        "optionB": "where you live"
+      },
+      {
+        "id": "wyr_normal_46",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "laugh every time someone says your name",
+        "optionB": "your phone rings"
+      },
+      {
+        "id": "wyr_normal_47",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "wear the same outfit for a week",
+        "optionB": "change outfits every hour"
+      },
+      {
+        "id": "wyr_normal_48",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "eat food too hot",
+        "optionB": "drink something too cold"
+      },
+      {
+        "id": "wyr_normal_49",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "accidentally overshare",
+        "optionB": "forget what you were saying mid-sentence"
+      },
+      {
+        "id": "wyr_normal_50",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "have a phone that randomly switches languages",
+        "optionB": "randomly plays music"
+      },
+      {
+        "id": "wyr_normal_51",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "be stuck in traffic forever",
+        "optionB": "stuck in slow checkout lines"
+      },
+      {
+        "id": "wyr_normal_52",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "sneeze glitter",
+        "optionB": "hiccup bubbles"
+      },
+      {
+        "id": "wyr_normal_53",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "laugh at memes alone",
+        "optionB": "cry at cartoons"
+      },
+      {
+        "id": "wyr_normal_54",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always forget your keys",
+        "optionB": "always forget your headphones"
+      },
+      {
+        "id": "wyr_normal_55",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "wear sunglasses indoors",
+        "optionB": "jackets in summer"
+      },
+      {
+        "id": "wyr_normal_56",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "accidentally send “ok” when you meant a paragraph",
+        "optionB": "vice versa"
+      },
+      {
+        "id": "wyr_normal_57",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "trip while entering",
+        "optionB": "exiting a room"
+      },
+      {
+        "id": "wyr_normal_58",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "have a phone that dies at important moments",
+        "optionB": "never charges fully"
+      },
+      {
+        "id": "wyr_normal_59",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "laugh because others are laughing",
+        "optionB": "start the laughter"
+      },
+      {
+        "id": "wyr_normal_60",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "eat food meant to be shared",
+        "optionB": "share food you wanted alone"
+      },
+      {
+        "id": "wyr_normal_61",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "be late with snacks",
+        "optionB": "on time without snacks"
+      },
+      {
+        "id": "wyr_normal_62",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always feel like someone’s watching",
+        "optionB": "always feel awkward"
+      },
+      {
+        "id": "wyr_normal_63",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "laugh at the wrong joke",
+        "optionB": "miss the right one"
+      },
+      {
+        "id": "wyr_normal_64",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "wear a costume daily",
+        "optionB": "pajamas daily"
+      },
+      {
+        "id": "wyr_normal_65",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "be famous for something embarrassing",
+        "optionB": "unknown forever"
+      },
+      {
+        "id": "wyr_normal_66",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always forget what you’re saying",
+        "optionB": "interrupt yourself"
+      },
+      {
+        "id": "wyr_normal_67",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "accidentally send “love you” to a friend",
+        "optionB": "boss"
+      },
+      {
+        "id": "wyr_normal_68",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "laugh at serious news",
+        "optionB": "cry at funny videos"
+      },
+      {
+        "id": "wyr_normal_69",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always overreact",
+        "optionB": "never react"
+      },
+      {
+        "id": "wyr_normal_70",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "have a dramatic slow-motion walk everywhere",
+        "optionB": "fast-forward walking"
+      },
+      {
+        "id": "wyr_normal_71",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "accidentally unmute yourself",
+        "optionB": "forget you’re muted"
+      },
+      {
+        "id": "wyr_normal_72",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "wear socks that never match",
+        "optionB": "shoes that squeak"
+      },
+      {
+        "id": "wyr_normal_73",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "have a ringtone that plays loudly at random times",
+        "optionB": "alarms you can’t stop"
+      },
+      {
+        "id": "wyr_normal_74",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "be caught talking to yourself",
+        "optionB": "dancing alone"
+      },
+      {
+        "id": "wyr_normal_75",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always laugh when nervous",
+        "optionB": "go silent"
+      },
+      {
+        "id": "wyr_normal_76",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "trip in slow motion",
+        "optionB": "fall quickly"
+      },
+      {
+        "id": "wyr_normal_77",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "forget how to whisper",
+        "optionB": "forget how to shout"
+      },
+      {
+        "id": "wyr_normal_78",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "always be in group photos",
+        "optionB": "never be in any"
+      },
+      {
+        "id": "wyr_normal_79",
+        "mode": "normal",
+        "intensity": 1,
+        "optionA": "play this game forever",
+        "optionB": "explain your answers every time"
+      }
+    ],
+    "kids": [
+      {
+        "id": "wyr_kids_1",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have a pet dinosaur",
+        "optionB": "a pet dragon"
+      },
+      {
+        "id": "wyr_kids_2",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "eat ice cream for breakfast",
+        "optionB": "pizza for dessert"
+      },
+      {
+        "id": "wyr_kids_3",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "be able to fly",
+        "optionB": "be invisible"
+      },
+      {
+        "id": "wyr_kids_4",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have super speed",
+        "optionB": "super strength"
+      },
+      {
+        "id": "wyr_kids_5",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "talk to animals",
+        "optionB": "talk to toys"
+      },
+      {
+        "id": "wyr_kids_6",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "always wear pajamas",
+        "optionB": "always wear a superhero costume"
+      },
+      {
+        "id": "wyr_kids_7",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "be able to jump really high",
+        "optionB": "run really fast"
+      },
+      {
+        "id": "wyr_kids_8",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have a robot helper",
+        "optionB": "a magical wand"
+      },
+      {
+        "id": "wyr_kids_9",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "live in a treehouse",
+        "optionB": "in a castle"
+      },
+      {
+        "id": "wyr_kids_10",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "eat only candy for a day",
+        "optionB": "only vegetables for a day"
+      },
+      {
+        "id": "wyr_kids_11",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have a tail",
+        "optionB": "have wings"
+      },
+      {
+        "id": "wyr_kids_12",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "be tiny like an ant",
+        "optionB": "big like a giant"
+      },
+      {
+        "id": "wyr_kids_13",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "never have homework",
+        "optionB": "never have chores"
+      },
+      {
+        "id": "wyr_kids_14",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "slide everywhere",
+        "optionB": "bounce everywhere"
+      },
+      {
+        "id": "wyr_kids_15",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "be a famous athlete",
+        "optionB": "a famous YouTuber"
+      },
+      {
+        "id": "wyr_kids_16",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have a talking backpack",
+        "optionB": "talking shoes"
+      },
+      {
+        "id": "wyr_kids_17",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "swim like a fish",
+        "optionB": "climb like a monkey"
+      },
+      {
+        "id": "wyr_kids_18",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have rainbow-colored hair",
+        "optionB": "glow-in-the-dark hair"
+      },
+      {
+        "id": "wyr_kids_19",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "eat only your favorite food forever",
+        "optionB": "try a new food every day"
+      },
+      {
+        "id": "wyr_kids_20",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "live underwater",
+        "optionB": "in outer space"
+      },
+      {
+        "id": "wyr_kids_21",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "always be super cold",
+        "optionB": "super hot"
+      },
+      {
+        "id": "wyr_kids_22",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have a snow day every week",
+        "optionB": "a field trip every week"
+      },
+      {
+        "id": "wyr_kids_23",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "be able to pause time",
+        "optionB": "rewind time"
+      },
+      {
+        "id": "wyr_kids_24",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have a giant pet hamster",
+        "optionB": "a tiny pet elephant"
+      },
+      {
+        "id": "wyr_kids_25",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "be the best at video games",
+        "optionB": "the best at sports"
+      },
+      {
+        "id": "wyr_kids_26",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "talk in rhymes",
+        "optionB": "sing everything you say"
+      },
+      {
+        "id": "wyr_kids_27",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "eat spaghetti with a spoon",
+        "optionB": "soup with a fork"
+      },
+      {
+        "id": "wyr_kids_28",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have a bed made of clouds",
+        "optionB": "a floor made of trampolines"
+      },
+      {
+        "id": "wyr_kids_29",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "wear shoes on your hands",
+        "optionB": "gloves on your feet"
+      },
+      {
+        "id": "wyr_kids_30",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have a backpack that never gets heavy",
+        "optionB": "shoes that never get dirty"
+      },
+      {
+        "id": "wyr_kids_31",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "be able to breathe underwater",
+        "optionB": "walk on the moon"
+      },
+      {
+        "id": "wyr_kids_32",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have a magic pencil",
+        "optionB": "a magic eraser"
+      },
+      {
+        "id": "wyr_kids_33",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have a pet that can talk",
+        "optionB": "a pet that can do tricks"
+      },
+      {
+        "id": "wyr_kids_34",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "eat cake every day",
+        "optionB": "ice cream every day"
+      },
+      {
+        "id": "wyr_kids_35",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have a playground in your backyard",
+        "optionB": "a swimming pool"
+      },
+      {
+        "id": "wyr_kids_36",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "be super good at math",
+        "optionB": "super good at art"
+      },
+      {
+        "id": "wyr_kids_37",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "turn invisible for 10 minutes",
+        "optionB": "fly for 1 minute"
+      },
+      {
+        "id": "wyr_kids_38",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "have a room that cleans itself",
+        "optionB": "toys that put themselves away"
+      },
+      {
+        "id": "wyr_kids_39",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "live in a cartoon world",
+        "optionB": "a video game world"
+      },
+      {
+        "id": "wyr_kids_40",
+        "mode": "kids",
+        "intensity": 1,
+        "optionA": "play one more round",
+        "optionB": "stop now"
+      }
+    ],
+    "teens": [
+      {
+        "id": "wyr_teens_1",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "forget your homework",
+        "optionB": "forget your phone at home"
+      },
+      {
+        "id": "wyr_teens_2",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "be late to school every day",
+        "optionB": "early every day"
+      },
+      {
+        "id": "wyr_teens_3",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "have unlimited snacks",
+        "optionB": "unlimited Wi-Fi"
+      },
+      {
+        "id": "wyr_teens_4",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "text your crush by accident",
+        "optionB": "speak to them face-to-face unexpectedly"
+      },
+      {
+        "id": "wyr_teens_5",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "binge-watch a series",
+        "optionB": "binge-play a game all night"
+      },
+      {
+        "id": "wyr_teens_6",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "wear the same outfit for a week",
+        "optionB": "change outfits every hour"
+      },
+      {
+        "id": "wyr_teens_7",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "always overthink texts",
+        "optionB": "always reply instantly"
+      },
+      {
+        "id": "wyr_teens_8",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "give a presentation",
+        "optionB": "take a surprise test"
+      },
+      {
+        "id": "wyr_teens_9",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "be famous on social media",
+        "optionB": "popular at school"
+      },
+      {
+        "id": "wyr_teens_10",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "lose your phone for a day",
+        "optionB": "lose internet for a day"
+      },
+      {
+        "id": "wyr_teens_11",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "always get caught laughing",
+        "optionB": "always get caught daydreaming"
+      },
+      {
+        "id": "wyr_teens_12",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "be amazing at sports",
+        "optionB": "amazing at music"
+      },
+      {
+        "id": "wyr_teens_13",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "accidentally like an old photo",
+        "optionB": "comment on it"
+      },
+      {
+        "id": "wyr_teens_14",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "sit in awkward silence",
+        "optionB": "talk nonstop nervously"
+      },
+      {
+        "id": "wyr_teens_15",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "forget names",
+        "optionB": "forget faces"
+      },
+      {
+        "id": "wyr_teens_16",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "have school start later",
+        "optionB": "end earlier"
+      },
+      {
+        "id": "wyr_teens_17",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "be known as funny",
+        "optionB": "smart"
+      },
+      {
+        "id": "wyr_teens_18",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "mess up in front of friends",
+        "optionB": "strangers"
+      },
+      {
+        "id": "wyr_teens_19",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "always be tired",
+        "optionB": "always be bored"
+      },
+      {
+        "id": "wyr_teens_20",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "laugh at the wrong moment",
+        "optionB": "cry during a funny movie"
+      },
+      {
+        "id": "wyr_teens_21",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "have unlimited free time",
+        "optionB": "unlimited money (but still go to school)"
+      },
+      {
+        "id": "wyr_teens_22",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "have super speed",
+        "optionB": "the ability to pause time"
+      },
+      {
+        "id": "wyr_teens_23",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "accidentally send a screenshot",
+        "optionB": "a voice note"
+      },
+      {
+        "id": "wyr_teens_24",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "wear pajamas to school",
+        "optionB": "a costume chosen by friends"
+      },
+      {
+        "id": "wyr_teens_25",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "forget your locker code",
+        "optionB": "your class schedule"
+      },
+      {
+        "id": "wyr_teens_26",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "be great at math",
+        "optionB": "great at art"
+      },
+      {
+        "id": "wyr_teens_27",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "always feel awkward",
+        "optionB": "always feel nervous"
+      },
+      {
+        "id": "wyr_teens_28",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "have a group project alone",
+        "optionB": "a test you didn’t study for"
+      },
+      {
+        "id": "wyr_teens_29",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "be the quiet one",
+        "optionB": "the loud one in class"
+      },
+      {
+        "id": "wyr_teens_30",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "stay up late gaming",
+        "optionB": "watching videos"
+      },
+      {
+        "id": "wyr_teens_31",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "redo an exam",
+        "optionB": "redo an embarrassing moment"
+      },
+      {
+        "id": "wyr_teens_32",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "have a strict teacher",
+        "optionB": "lots of homework"
+      },
+      {
+        "id": "wyr_teens_33",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "get caught using your phone in class",
+        "optionB": "forget it on silent"
+      },
+      {
+        "id": "wyr_teens_34",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "always be hungry at school",
+        "optionB": "sleepy in class"
+      },
+      {
+        "id": "wyr_teens_35",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "have your life filmed for a day",
+        "optionB": "read aloud your last text"
+      },
+      {
+        "id": "wyr_teens_36",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "laugh at your own joke",
+        "optionB": "never laugh at jokes again"
+      },
+      {
+        "id": "wyr_teens_37",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "forget passwords often",
+        "optionB": "forget birthdays often"
+      },
+      {
+        "id": "wyr_teens_38",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "be amazing at video games",
+        "optionB": "amazing at sports"
+      },
+      {
+        "id": "wyr_teens_39",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "be embarrassed now",
+        "optionB": "stressed later"
+      },
+      {
+        "id": "wyr_teens_40",
+        "mode": "teens",
+        "intensity": 2,
+        "optionA": "play one more round",
+        "optionB": "end the game now"
+      }
+    ],
+    "party": [
+      {
+        "id": "wyr_party_1",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "spill a drink on yourself",
+        "optionB": "trip while dancing"
+      },
+      {
+        "id": "wyr_party_2",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "forget your name for a minute",
+        "optionB": "forget how to dance"
+      },
+      {
+        "id": "wyr_party_3",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "sing loudly but off-key",
+        "optionB": "dance confidently but badly"
+      },
+      {
+        "id": "wyr_party_4",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "be the first to arrive",
+        "optionB": "the last to leave the party"
+      },
+      {
+        "id": "wyr_party_5",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "accidentally text the group chat",
+        "optionB": "say it out loud"
+      },
+      {
+        "id": "wyr_party_6",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "lose your phone for the night",
+        "optionB": "lose your voice for the night"
+      },
+      {
+        "id": "wyr_party_7",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "be caught laughing at nothing",
+        "optionB": "crying from laughter"
+      },
+      {
+        "id": "wyr_party_8",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "dance in the center",
+        "optionB": "be forced to hype someone else"
+      },
+      {
+        "id": "wyr_party_9",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "wear sunglasses indoors",
+        "optionB": "shout “this is my song!” every time music plays"
+      },
+      {
+        "id": "wyr_party_10",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "laugh at the wrong moment",
+        "optionB": "miss the joke completely"
+      },
+      {
+        "id": "wyr_party_11",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "take embarrassing photos",
+        "optionB": "be in embarrassing photos"
+      },
+      {
+        "id": "wyr_party_12",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "forget how you got home",
+        "optionB": "remember everything in detail"
+      },
+      {
+        "id": "wyr_party_13",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "be the DJ all night",
+        "optionB": "the dancer all night"
+      },
+      {
+        "id": "wyr_party_14",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "say something awkward",
+        "optionB": "stay silent awkwardly"
+      },
+      {
+        "id": "wyr_party_15",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "get caught singing alone",
+        "optionB": "dancing alone"
+      },
+      {
+        "id": "wyr_party_16",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "spill a secret",
+        "optionB": "spill a drink on the host"
+      },
+      {
+        "id": "wyr_party_17",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "hype everyone up",
+        "optionB": "calm everyone down"
+      },
+      {
+        "id": "wyr_party_18",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "have your laugh be super loud",
+        "optionB": "super weird"
+      },
+      {
+        "id": "wyr_party_19",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "be known as the funny one",
+        "optionB": "the chaotic one"
+      },
+      {
+        "id": "wyr_party_20",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "forget tomorrow exists",
+        "optionB": "remember every embarrassing moment"
+      },
+      {
+        "id": "wyr_party_21",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "start a game",
+        "optionB": "finish one too early"
+      },
+      {
+        "id": "wyr_party_22",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "laugh until your stomach hurts",
+        "optionB": "dance until your legs hurt"
+      },
+      {
+        "id": "wyr_party_23",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "be tagged in every photo",
+        "optionB": "none of them"
+      },
+      {
+        "id": "wyr_party_24",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "be the center of attention",
+        "optionB": "secretly run the party"
+      },
+      {
+        "id": "wyr_party_25",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "mess up the lyrics",
+        "optionB": "mess up the dance moves"
+      },
+      {
+        "id": "wyr_party_26",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "have music too loud",
+        "optionB": "too quiet all night"
+      },
+      {
+        "id": "wyr_party_27",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "accidentally roast someone",
+        "optionB": "accidentally compliment them too much"
+      },
+      {
+        "id": "wyr_party_28",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "lose your balance while dancing",
+        "optionB": "while standing still"
+      },
+      {
+        "id": "wyr_party_29",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "be dared to sing",
+        "optionB": "dared to dance"
+      },
+      {
+        "id": "wyr_party_30",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "forget people’s names",
+        "optionB": "forget what you were saying mid-sentence"
+      },
+      {
+        "id": "wyr_party_31",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "laugh at your own joke",
+        "optionB": "at no jokes at all"
+      },
+      {
+        "id": "wyr_party_32",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "start the next party",
+        "optionB": "clean up after this one"
+      },
+      {
+        "id": "wyr_party_33",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "be known for crazy stories",
+        "optionB": "funny stories"
+      },
+      {
+        "id": "wyr_party_34",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "shout “one more round!”",
+        "optionB": "hear it all night"
+      },
+      {
+        "id": "wyr_party_35",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "be overdressed",
+        "optionB": "underdressed"
+      },
+      {
+        "id": "wyr_party_36",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "stay too long",
+        "optionB": "leave too early"
+      },
+      {
+        "id": "wyr_party_37",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "dance to every song",
+        "optionB": "sit out every other song"
+      },
+      {
+        "id": "wyr_party_38",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "lose your shoes",
+        "optionB": "lose your jacket"
+      },
+      {
+        "id": "wyr_party_39",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "end the night laughing",
+        "optionB": "exhausted"
+      },
+      {
+        "id": "wyr_party_40",
+        "mode": "party",
+        "intensity": 2,
+        "optionA": "play one more round",
+        "optionB": "call it a night"
+      }
+    ],
+    "hot": [
+      {
+        "id": "wyr_hot_1",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have a slow, teasing make-out session",
+        "optionB": "a quick, passionate one"
+      },
+      {
+        "id": "wyr_hot_2",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "send a nude selfie",
+        "optionB": "receive one from your crush"
+      },
+      {
+        "id": "wyr_hot_3",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have sex in a car at night",
+        "optionB": "in a hotel room with a view"
+      },
+      {
+        "id": "wyr_hot_4",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "give a lap dance",
+        "optionB": "receive one"
+      },
+      {
+        "id": "wyr_hot_5",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "sext all day",
+        "optionB": "have phone sex at night"
+      },
+      {
+        "id": "wyr_hot_6",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "make out in the rain",
+        "optionB": "under the stars"
+      },
+      {
+        "id": "wyr_hot_7",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have sex with the lights on",
+        "optionB": "complete darkness"
+      },
+      {
+        "id": "wyr_hot_8",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "be blindfolded during foreplay",
+        "optionB": "do the blindfolding"
+      },
+      {
+        "id": "wyr_hot_9",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have sex in the shower",
+        "optionB": "in a bathtub full of bubbles"
+      },
+      {
+        "id": "wyr_hot_10",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "whisper dirty things",
+        "optionB": "have them whispered to you"
+      },
+      {
+        "id": "wyr_hot_11",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "give a sensual massage",
+        "optionB": "receive one that turns sexual"
+      },
+      {
+        "id": "wyr_hot_12",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "hook up on the first date",
+        "optionB": "wait until the third"
+      },
+      {
+        "id": "wyr_hot_13",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "kiss someone with tongue right away",
+        "optionB": "build up to it slowly"
+      },
+      {
+        "id": "wyr_hot_14",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have sex with loud music playing",
+        "optionB": "in total silence"
+      },
+      {
+        "id": "wyr_hot_15",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "wear lingerie to bed",
+        "optionB": "go completely naked"
+      },
+      {
+        "id": "wyr_hot_16",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have a quickie in the morning",
+        "optionB": "a long session at night"
+      },
+      {
+        "id": "wyr_hot_17",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "be pinned against a wall",
+        "optionB": "pin someone else"
+      },
+      {
+        "id": "wyr_hot_18",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "watch your partner touch themselves",
+        "optionB": "let them watch you"
+      },
+      {
+        "id": "wyr_hot_19",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have sex on a kitchen counter",
+        "optionB": "on a couch"
+      },
+      {
+        "id": "wyr_hot_20",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "role-play something romantic",
+        "optionB": "something naughty"
+      },
+      {
+        "id": "wyr_hot_21",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "use whipped cream during foreplay",
+        "optionB": "chocolate syrup"
+      },
+      {
+        "id": "wyr_hot_22",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have sex outdoors at night",
+        "optionB": "in a locked office"
+      },
+      {
+        "id": "wyr_hot_23",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "give oral in the car",
+        "optionB": "receive it"
+      },
+      {
+        "id": "wyr_hot_24",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have hickeys that everyone can see",
+        "optionB": "hidden ones"
+      },
+      {
+        "id": "wyr_hot_25",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "flirt heavily in public",
+        "optionB": "keep it subtle"
+      },
+      {
+        "id": "wyr_hot_26",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have sex with mirrors around you",
+        "optionB": "no mirrors at all"
+      },
+      {
+        "id": "wyr_hot_27",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "send a voice note moaning",
+        "optionB": "a video teasing"
+      },
+      {
+        "id": "wyr_hot_28",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "make out for hours",
+        "optionB": "go straight to sex"
+      },
+      {
+        "id": "wyr_hot_29",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have sex in a pool",
+        "optionB": "in a hot tub"
+      },
+      {
+        "id": "wyr_hot_30",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "be teased all night before sex",
+        "optionB": "get right to it"
+      },
+      {
+        "id": "wyr_hot_31",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have your partner undress you slowly",
+        "optionB": "rip your clothes off"
+      },
+      {
+        "id": "wyr_hot_32",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "watch porn together",
+        "optionB": "read erotica aloud"
+      },
+      {
+        "id": "wyr_hot_33",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have sex standing up",
+        "optionB": "sitting on a chair"
+      },
+      {
+        "id": "wyr_hot_34",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "kiss someone’s neck",
+        "optionB": "have your neck kissed"
+      },
+      {
+        "id": "wyr_hot_35",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have a steamy make-out in an elevator",
+        "optionB": "in a movie theater"
+      },
+      {
+        "id": "wyr_hot_36",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "use ice cubes during foreplay",
+        "optionB": "warm oil"
+      },
+      {
+        "id": "wyr_hot_37",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have sex with eye contact the whole time",
+        "optionB": "eyes closed"
+      },
+      {
+        "id": "wyr_hot_38",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "give a handjob/blowjob in public (hidden)",
+        "optionB": "receive one"
+      },
+      {
+        "id": "wyr_hot_39",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "have a one-night stand with a stranger",
+        "optionB": "a friend-with-benefits"
+      },
+      {
+        "id": "wyr_hot_40",
+        "mode": "hot",
+        "intensity": 4,
+        "optionA": "be dominated lightly in bed",
+        "optionB": "take full control"
+      }
+    ],
+    "extreme": [
+      {
+        "id": "wyr_extreme_1",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have a threesome with two strangers",
+        "optionB": "with two people you know well"
+      },
+      {
+        "id": "wyr_extreme_2",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "be tied up and dominated for a whole night",
+        "optionB": "take full dominant control"
+      },
+      {
+        "id": "wyr_extreme_3",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "try anal sex for the first time",
+        "optionB": "let someone peg you"
+      },
+      {
+        "id": "wyr_extreme_4",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "film a sex tape and keep it private",
+        "optionB": "upload it anonymously online"
+      },
+      {
+        "id": "wyr_extreme_5",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have sex in a public park at night",
+        "optionB": "on a crowded beach during the day (hidden)"
+      },
+      {
+        "id": "wyr_extreme_6",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "attend a full-on swingers party",
+        "optionB": "go to a BDSM dungeon event"
+      },
+      {
+        "id": "wyr_extreme_7",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "be choked (consensually) during orgasm",
+        "optionB": "choke your partner"
+      },
+      {
+        "id": "wyr_extreme_8",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "use hot wax all over your body",
+        "optionB": "ice cubes in very sensitive places"
+      },
+      {
+        "id": "wyr_extreme_9",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have double penetration (with toys or people)",
+        "optionB": "try fisting"
+      },
+      {
+        "id": "wyr_extreme_10",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "rim someone",
+        "optionB": "have someone rim you for an extended time"
+      },
+      {
+        "id": "wyr_extreme_11",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "join the mile-high club on a long flight",
+        "optionB": "have sex in a club bathroom stall"
+      },
+      {
+        "id": "wyr_extreme_12",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have group sex with 4+ people",
+        "optionB": "watch your partner have sex with someone else"
+      },
+      {
+        "id": "wyr_extreme_13",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "role-play a very taboo fantasy",
+        "optionB": "act out something illegal in fantasy only"
+      },
+      {
+        "id": "wyr_extreme_14",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "use electro-stimulation toys",
+        "optionB": "try sounding (urethral play)"
+      },
+      {
+        "id": "wyr_extreme_15",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have sex while high on something strong",
+        "optionB": "completely sober but recorded"
+      },
+      {
+        "id": "wyr_extreme_16",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "be blindfolded and used by multiple partners",
+        "optionB": "be the one using them"
+      },
+      {
+        "id": "wyr_extreme_17",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have sex in a church/confession booth",
+        "optionB": "in a cemetery at night"
+      },
+      {
+        "id": "wyr_extreme_18",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "pay for an expensive escort experience",
+        "optionB": "be paid for sex"
+      },
+      {
+        "id": "wyr_extreme_19",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "use a glory hole (giving or receiving)",
+        "optionB": "watch through one"
+      },
+      {
+        "id": "wyr_extreme_20",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have a gangbang (as participant or center)",
+        "optionB": "organize one"
+      },
+      {
+        "id": "wyr_extreme_21",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "try breath play (edging on blackout)",
+        "optionB": "knife play (light, safe)"
+      },
+      {
+        "id": "wyr_extreme_22",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have sex with a 20+ year age gap partner",
+        "optionB": "with identical twins"
+      },
+      {
+        "id": "wyr_extreme_23",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "be in a full-time dominant/submissive relationship",
+        "optionB": "poly with multiple partners"
+      },
+      {
+        "id": "wyr_extreme_24",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have sex while someone else is asleep in the same bed",
+        "optionB": "while being secretly watched"
+      },
+      {
+        "id": "wyr_extreme_25",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "use a sex swing for an entire session",
+        "optionB": "BDSM furniture (cross, bench, etc.)"
+      },
+      {
+        "id": "wyr_extreme_26",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have public nudity that leads to spontaneous sex",
+        "optionB": "streak through a party"
+      },
+      {
+        "id": "wyr_extreme_27",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "try pet play (collar, leash, etc.)",
+        "optionB": "age play in the bedroom"
+      },
+      {
+        "id": "wyr_extreme_28",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have sex covered in food/oil",
+        "optionB": "in complete sensory deprivation"
+      },
+      {
+        "id": "wyr_extreme_29",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "hook up with your best friend’s ex (with permission)",
+        "optionB": "their sibling"
+      },
+      {
+        "id": "wyr_extreme_30",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have sex during a heavy period (messy)",
+        "optionB": "right after anal without cleaning"
+      },
+      {
+        "id": "wyr_extreme_31",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "be spanked until you bruise",
+        "optionB": "whip someone until they mark"
+      },
+      {
+        "id": "wyr_extreme_32",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "attend an orgy",
+        "optionB": "host one in your home"
+      },
+      {
+        "id": "wyr_extreme_33",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "use nipple clamps with weights",
+        "optionB": "ball gags for an hour"
+      },
+      {
+        "id": "wyr_extreme_34",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have voyeuristic sex (being watched through windows)",
+        "optionB": "exhibitionist sex (openly visible)"
+      },
+      {
+        "id": "wyr_extreme_35",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "try sounding with a partner",
+        "optionB": "let them try it on you"
+      },
+      {
+        "id": "wyr_extreme_36",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have sex in a moving vehicle (not driver)",
+        "optionB": "on a rooftop with city view"
+      },
+      {
+        "id": "wyr_extreme_37",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "do impact play with a paddle",
+        "optionB": "with a flogger"
+      },
+      {
+        "id": "wyr_extreme_38",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have a same-sex experience with someone much more experienced",
+        "optionB": "guide a newbie"
+      },
+      {
+        "id": "wyr_extreme_39",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "incorporate piss play (watersports)",
+        "optionB": "scat play (messy fantasy only)"
+      },
+      {
+        "id": "wyr_extreme_40",
+        "mode": "extreme",
+        "intensity": 5,
+        "optionA": "have the wildest, most unforgettable night of your life",
+        "optionB": "never speak of it again"
+      }
+    ],
+    "disgusting": [
+      {
+        "id": "wyr_disgusting_1",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "fart loudly and wetly during sex",
+        "optionB": "queef so powerfully it echoes"
+      },
+      {
+        "id": "wyr_disgusting_2",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "throw up in your partner’s mouth mid-kiss",
+        "optionB": "have them throw up in yours"
+      },
+      {
+        "id": "wyr_disgusting_3",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "pee in the shower with your partner still in it",
+        "optionB": "poop a little and blame the smell on them"
+      },
+      {
+        "id": "wyr_disgusting_4",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "eat a booger you just picked",
+        "optionB": "eat someone else’s fresh booger"
+      },
+      {
+        "id": "wyr_disgusting_5",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "lick sweat off your partner’s armpit after a workout",
+        "optionB": "let them lick yours"
+      },
+      {
+        "id": "wyr_disgusting_6",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "have explosive diarrhea right before oral sex",
+        "optionB": "right after"
+      },
+      {
+        "id": "wyr_disgusting_7",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "find moldy food in your fridge and still eat it",
+        "optionB": "eat something that clearly fell in the toilet"
+      },
+      {
+        "id": "wyr_disgusting_8",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "pop a huge pimple and eat the pus",
+        "optionB": "squeeze a blackhead and eat what comes out"
+      },
+      {
+        "id": "wyr_disgusting_9",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "go a full month without showering",
+        "optionB": "wipe with your hand and no toilet paper"
+      },
+      {
+        "id": "wyr_disgusting_10",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "Dutch-oven your partner with the worst silent fart ever",
+        "optionB": "have them Dutch-oven you"
+      },
+      {
+        "id": "wyr_disgusting_11",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "pee the bed during a hookup and pretend you didn’t",
+        "optionB": "have your partner do it"
+      },
+      {
+        "id": "wyr_disgusting_12",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "have period sex so messy it stains everything",
+        "optionB": "anal right after a bad poop without wiping well"
+      },
+      {
+        "id": "wyr_disgusting_13",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "eat scabs you just peeled off your body",
+        "optionB": "eat your own toenail clippings"
+      },
+      {
+        "id": "wyr_disgusting_14",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "burp so hard you puke a little in your mouth and swallow it",
+        "optionB": "sneeze snot all over your partner’s face"
+      },
+      {
+        "id": "wyr_disgusting_15",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "use someone else’s used toothbrush",
+        "optionB": "let someone use yours without telling them"
+      },
+      {
+        "id": "wyr_disgusting_16",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "sniff a stranger’s dirty underwear",
+        "optionB": "let a stranger sniff yours"
+      },
+      {
+        "id": "wyr_disgusting_17",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "have sex covered in someone else’s sweat",
+        "optionB": "covered in old food crumbs"
+      },
+      {
+        "id": "wyr_disgusting_18",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "eat food off the public bathroom floor",
+        "optionB": "off the kitchen floor after a dog licked it"
+      },
+      {
+        "id": "wyr_disgusting_19",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "have a public poop accident in tight pants",
+        "optionB": "a public vomit incident"
+      },
+      {
+        "id": "wyr_disgusting_20",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "rim someone right after they pooped (no wipe)",
+        "optionB": "have someone rim you right after you pooped"
+      },
+      {
+        "id": "wyr_disgusting_21",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "drink a glass of warm pool water",
+        "optionB": "a glass of bathwater someone just used"
+      },
+      {
+        "id": "wyr_disgusting_22",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "fart in an elevator full of people and stay in it",
+        "optionB": "queef loudly during quiet yoga class"
+      },
+      {
+        "id": "wyr_disgusting_23",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "eat something a fly has been crawling on for 10 minutes",
+        "optionB": "something a cockroach walked across"
+      },
+      {
+        "id": "wyr_disgusting_24",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "have explosive diarrhea at a fancy dinner party",
+        "optionB": "throw up on the table"
+      },
+      {
+        "id": "wyr_disgusting_25",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "reuse the same pair of underwear for two weeks",
+        "optionB": "use the same towel for a month without washing"
+      },
+      {
+        "id": "wyr_disgusting_26",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "have sex right after someone vomited on you",
+        "optionB": "right after a heavy period leak"
+      },
+      {
+        "id": "wyr_disgusting_27",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "pick your nose in public and eat it",
+        "optionB": "wipe a booger under a restaurant table"
+      },
+      {
+        "id": "wyr_disgusting_28",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "wet the bed as an adult during a sleepover",
+        "optionB": "have your partner do it and blame you"
+      },
+      {
+        "id": "wyr_disgusting_29",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "eat moldy cheese on purpose",
+        "optionB": "bread with visible green mold"
+      },
+      {
+        "id": "wyr_disgusting_30",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "have someone fart directly into your mouth",
+        "optionB": "fart directly into theirs"
+      },
+      {
+        "id": "wyr_disgusting_31",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "lick a public toilet seat",
+        "optionB": "lick the bottom of a stranger’s shoe"
+      },
+      {
+        "id": "wyr_disgusting_32",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "have a queef so bad it sprays a little",
+        "optionB": "a fart so wet it leaves a mark"
+      },
+      {
+        "id": "wyr_disgusting_33",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "eat your own earwax",
+        "optionB": "someone else’s freshly dug earwax"
+      },
+      {
+        "id": "wyr_disgusting_34",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "have sex in a room that smells like old garbage",
+        "optionB": "in a room full of dirty socks"
+      },
+      {
+        "id": "wyr_disgusting_35",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "puke mid-blowjob and keep going",
+        "optionB": "have your partner puke mid-oral on you"
+      },
+      {
+        "id": "wyr_disgusting_36",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "drink backwash from someone’s drink",
+        "optionB": "spit someone else’s spit into your mouth"
+      },
+      {
+        "id": "wyr_disgusting_37",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "find a hair in your food and still eat it",
+        "optionB": "find a long pubic hair and keep eating"
+      },
+      {
+        "id": "wyr_disgusting_38",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "have explosive poop that clogs a friend’s toilet",
+        "optionB": "clog it so bad it overflows"
+      },
+      {
+        "id": "wyr_disgusting_39",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "lick armpit sweat after a full-day hike",
+        "optionB": "lick foot sweat after wearing the same socks for days"
+      },
+      {
+        "id": "wyr_disgusting_40",
+        "mode": "disgusting",
+        "intensity": 4,
+        "optionA": "have the most legendary, horrifying gross-out story forever attached to your name",
+        "optionB": "never live it down"
+      }
+    ]
+  },
+  "summary": [
+    {
+      "category": "normal",
+      "count": 79
+    },
+    {
+      "category": "kids",
+      "count": 40
+    },
+    {
+      "category": "teens",
+      "count": 40
+    },
+    {
+      "category": "party",
+      "count": 40
+    },
+    {
+      "category": "hot",
+      "count": 40
+    },
+    {
+      "category": "extreme",
+      "count": 40
+    },
+    {
+      "category": "disgusting",
+      "count": 40
+    }
+  ]
+}

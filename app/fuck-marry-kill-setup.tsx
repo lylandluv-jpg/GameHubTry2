@@ -9,9 +9,7 @@ import {
   ScrollView,
   TextInput,
   TouchableOpacity,
-  Alert,
-  Modal,
-  Pressable
+  Alert
 } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useRouter } from 'expo-router';
@@ -32,9 +30,6 @@ export default function FuckMarryKillSetupScreen() {
 
   const [selectedMode, setSelectedModeState] = useState<GameMode | null>(null);
   const [playerName, setPlayerName] = useState('');
-  const [showCustomModal, setShowCustomModal] = useState(false);
-  const [customStatement, setCustomStatement] = useState('');
-  const [customCategoryId, setCustomCategoryId] = useState<string | null>(null);
 
   useEffect(() => {
     animateFade();
@@ -43,7 +38,6 @@ export default function FuckMarryKillSetupScreen() {
 
   const handleModeSelect = (mode: GameMode) => {
     setSelectedModeState(mode);
-    // If switching to Simple, clear players
     if (mode === 'simple' && session) {
       setSession({
         ...session,
@@ -78,33 +72,7 @@ export default function FuckMarryKillSetupScreen() {
   };
 
   const handleCategoryToggle = (categoryId: string) => {
-    setSelectedCategories(prev => {
-      if (prev.includes(categoryId)) {
-        return prev.filter(id => id !== categoryId);
-      } else {
-        return [...prev, categoryId];
-      }
-    });
-  };
-
-  const handleAddCustomStatement = () => {
-    if (!customStatement.trim()) {
-      Alert.alert('Error', 'Please enter a statement');
-      return;
-    }
-
-    if (!customCategoryId) {
-      Alert.alert('Error', 'Please select a category for this statement');
-      return;
-    }
-
-    // Store custom statement in session or local storage
-    // For now, we'll just show an alert that it's been added
-    // In a full implementation, you'd save this to AsyncStorage or a state management system
-    Alert.alert('Success', `Custom statement added to ${CATEGORIES.find(c => c.id === customCategoryId)?.title} category`);
-    setCustomStatement('');
-    setCustomCategoryId(null);
-    setShowCustomModal(false);
+    setSelectedCategories([categoryId]);
   };
 
   const handleNext = () => {
@@ -121,21 +89,17 @@ export default function FuckMarryKillSetupScreen() {
     }
 
     if (selectedCategories.length === 0) {
-      Alert.alert('Error', 'Please select at least one category');
+      Alert.alert('Error', 'Please select one category');
       return;
     }
 
-    // Set selected mode for game context
     setSelectedMode({
       id: selectedMode,
       name: selectedMode === 'simple' ? 'Simple' : 'Challenger',
       accentColor: theme.colors.success
     });
 
-    // Store selected categories
     setSelectedCategories(selectedCategories);
-
-    // Navigate to game
     router.push('/fuck-marry-kill' as any);
   };
 
@@ -221,15 +185,7 @@ export default function FuckMarryKillSetupScreen() {
 
         {/* Category Selection */}
         <Animated.View style={[styles.section, fadeStyle]}>
-          <View style={styles.categoryHeader}>
-            <Text style={styles.sectionTitle}>Select Categories</Text>
-            <TouchableOpacity
-              style={styles.addCustomButton}
-              onPress={() => setShowCustomModal(true)}
-            >
-              <Text style={styles.addCustomText}>+ Add Custom</Text>
-            </TouchableOpacity>
-          </View>
+          <Text style={styles.sectionTitle}>Select 1 Category</Text>
           <ScrollView
             style={styles.categoriesScroll}
             showsVerticalScrollIndicator={false}
@@ -269,71 +225,6 @@ export default function FuckMarryKillSetupScreen() {
           style={styles.nextButton}
         />
       </View>
-
-      {/* Custom Statement Modal */}
-      <Modal
-        visible={showCustomModal}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setShowCustomModal(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
-            <Text style={styles.modalTitle}>Add Custom Statement</Text>
-            
-            <Text style={styles.modalLabel}>Select Category:</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.packSelectContainer}>
-              {CATEGORIES.map((category) => (
-                <TouchableOpacity
-                  key={category.id}
-                  style={[
-                    styles.modalCategoryButton,
-                    customCategoryId === category.id && styles.modalCategoryButtonActive
-                  ]}
-                  onPress={() => setCustomCategoryId(category.id)}
-                >
-                  <Text style={[
-                    styles.modalCategoryButtonText,
-                    customCategoryId === category.id && styles.modalCategoryButtonTextActive
-                  ]}>
-                    {category.title}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
-
-            <Text style={styles.modalLabel}>Statement (3 names, comma-separated):</Text>
-            <TextInput
-              style={styles.modalInput}
-              placeholder="Name 1, Name 2, Name 3"
-              placeholderTextColor={theme.colors.textMuted}
-              value={customStatement}
-              onChangeText={setCustomStatement}
-              multiline
-              numberOfLines={3}
-            />
-
-            <View style={styles.modalButtons}>
-              <AnimatedButton
-                title="Cancel"
-                onPress={() => {
-                  setShowCustomModal(false);
-                  setCustomStatement('');
-                  setCustomCategoryId(null);
-                }}
-                variant="secondary"
-                style={styles.modalButton}
-              />
-              <AnimatedButton
-                title="Add"
-                onPress={handleAddCustomStatement}
-                variant="primary"
-                style={styles.modalButton}
-              />
-            </View>
-          </View>
-        </View>
-      </Modal>
     </View>
   );
 }
@@ -412,25 +303,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: theme.colors.border
   },
-  categoryHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: theme.spacing.md
-  },
-  addCustomButton: {
-    paddingHorizontal: theme.spacing.md,
-    paddingVertical: theme.spacing.sm,
-    borderRadius: theme.borderRadius.md,
-    backgroundColor: theme.colors.card,
-    borderWidth: 1,
-    borderColor: theme.colors.border
-  },
-  addCustomText: {
-    ...theme.typography.body,
-    color: theme.colors.success,
-    fontWeight: '600'
-  },
   categoriesScroll: {
     maxHeight: 300
   },
@@ -468,75 +340,5 @@ const styles = StyleSheet.create({
   },
   nextButton: {
     paddingVertical: theme.spacing.md
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: theme.colors.overlay,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: theme.spacing.lg
-  },
-  modalContent: {
-    backgroundColor: theme.colors.card,
-    borderRadius: theme.borderRadius.lg,
-    padding: theme.spacing.xl,
-    width: '100%',
-    maxWidth: 400,
-    ...theme.shadows.lg
-  },
-  modalTitle: {
-    ...theme.typography.h2,
-    color: theme.colors.text,
-    marginBottom: theme.spacing.lg,
-    textAlign: 'center'
-  },
-  modalLabel: {
-    ...theme.typography.body,
-    color: theme.colors.text,
-    marginBottom: theme.spacing.sm,
-    marginTop: theme.spacing.md
-  },
-  packSelectContainer: {
-    marginBottom: theme.spacing.md
-  },
-  modalCategoryButton: {
-    paddingHorizontal: theme.spacing.md,
-    paddingVertical: theme.spacing.sm,
-    borderRadius: theme.borderRadius.md,
-    borderWidth: 2,
-    marginRight: theme.spacing.sm,
-    backgroundColor: theme.colors.cardDark,
-    borderColor: theme.colors.border
-  },
-  modalCategoryButtonActive: {
-    backgroundColor: theme.colors.background,
-    borderColor: theme.colors.success
-  },
-  modalCategoryButtonText: {
-    ...theme.typography.body,
-    color: theme.colors.text,
-    fontWeight: '600'
-  },
-  modalCategoryButtonTextActive: {
-    color: theme.colors.success
-  },
-  modalInput: {
-    ...theme.typography.body,
-    backgroundColor: theme.colors.background,
-    color: theme.colors.text,
-    padding: theme.spacing.md,
-    borderRadius: theme.borderRadius.md,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    minHeight: 80,
-    textAlignVertical: 'top'
-  },
-  modalButtons: {
-    flexDirection: 'row',
-    gap: theme.spacing.md,
-    marginTop: theme.spacing.lg
-  },
-  modalButton: {
-    flex: 1
   }
 });

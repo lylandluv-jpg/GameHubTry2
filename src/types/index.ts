@@ -95,6 +95,12 @@ export interface WhatIfContent {
   mode: string;
 }
 
+export interface MostLikelyToContent {
+  id: string;
+  mode: string;
+  text: string;
+}
+
 // Navigation types
 export type RootStackParamList = {
   Dashboard: undefined;

@@ -24,14 +24,10 @@ import PlayerChips from '../src/components/PlayerChips';
 type GameMode = 'simple' | 'challenger';
 
 const PACKS = [
-  { id: 'friends', name: 'Friends', color: modeColors.friends },
-  { id: 'boyfriend', name: 'Boyfriend', color: modeColors.boyfriend },
-  { id: 'girlfriend', name: 'Girlfriend', color: modeColors.girlfriend },
-  { id: 'couple', name: 'Couple', color: modeColors.couple },
+  { id: 'normal', name: 'Normal', color: modeColors.normal },
+  { id: 'kids', name: 'Kids', color: modeColors.kids },
   { id: 'teens', name: 'Teens', color: modeColors.teens },
   { id: 'party', name: 'Party', color: modeColors.party },
-  { id: 'drunk', name: 'Drunk', color: modeColors.drunk, warning: 'Adults only' },
-  { id: 'dirty', name: 'Dirty', color: modeColors.dirty, warning: 'Adults only' },
   { id: 'hot', name: 'Hot', color: modeColors.hot, warning: 'Adults only' },
   { id: 'extreme', name: 'Extreme', color: modeColors.extreme, warning: 'Adults only' },
   { id: 'disgusting', name: 'Disgusting', color: modeColors.disgusting, warning: 'Adults only' }
@@ -44,7 +40,7 @@ export default function WouldYouRatherSetupScreen() {
 
   const [selectedMode, setSelectedModeState] = useState<GameMode | null>(null);
   const [playerName, setPlayerName] = useState('');
-  const [selectedPacks, setSelectedPacks] = useState<string[]>([]);
+  const [selectedPack, setSelectedPack] = useState<string | null>(null);
   const [showCustomModal, setShowCustomModal] = useState(false);
   const [customQuestion, setCustomQuestion] = useState('');
   const [customOptionA, setCustomOptionA] = useState('');
@@ -93,13 +89,7 @@ export default function WouldYouRatherSetupScreen() {
   };
 
   const handlePackToggle = (packId: string) => {
-    setSelectedPacks(prev => {
-      if (prev.includes(packId)) {
-        return prev.filter(id => id !== packId);
-      } else {
-        return [...prev, packId];
-      }
-    });
+    setSelectedPack(prev => prev === packId ? null : packId);
   };
 
   const handleAddCustomQuestion = () => {
@@ -137,26 +127,21 @@ export default function WouldYouRatherSetupScreen() {
       }
     }
 
-    if (selectedPacks.length === 0) {
-      Alert.alert('Error', 'Please select at least one pack');
+    if (!selectedPack) {
+      Alert.alert('Error', 'Please select a pack');
       return;
     }
 
-    // Set selected mode for game context
-    // For now, we'll use the first selected pack as the mode
-    // In a full implementation, you'd combine packs
-    const modeId = selectedPacks[0];
     setSelectedMode({
-      id: modeId,
-      name: PACKS.find(p => p.id === modeId)?.name || 'Custom',
-      accentColor: modeColors[modeId] || theme.colors.success
+      id: selectedPack,
+      name: PACKS.find(p => p.id === selectedPack)?.name || 'Custom',
+      accentColor: modeColors[selectedPack] || theme.colors.success
     });
 
-    // Navigate to game
     router.push('/would-you-rather' as any);
   };
 
-  const canProceed = selectedMode !== null && selectedPacks.length > 0 && 
+  const canProceed = selectedMode !== null && selectedPack !== null && 
     (selectedMode === 'simple' || (session && session.players.length >= 2));
 
   return (
@@ -257,14 +242,14 @@ export default function WouldYouRatherSetupScreen() {
                 key={pack.id}
                 style={[
                   styles.packButton,
-                  selectedPacks.includes(pack.id) && styles.packButtonActive,
+                  selectedPack === pack.id && styles.packButtonActive,
                   { borderColor: pack.color }
                 ]}
                 onPress={() => handlePackToggle(pack.id)}
               >
                 <Text style={[
                   styles.packButtonText,
-                  selectedPacks.includes(pack.id) && { color: pack.color }
+                  selectedPack === pack.id && { color: pack.color }
                 ]}>
                   {pack.name}
                 </Text>

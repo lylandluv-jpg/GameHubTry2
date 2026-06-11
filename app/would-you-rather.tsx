@@ -206,21 +206,18 @@ export default function WouldYouRatherGame() {
   }, [selectedMode]);
 
   const initializeDeck = () => {
-    // Get questions from all selected packs (or use selected mode as fallback)
     const allQuestions: WouldYouRatherContent[] = [];
     
-    // If we have a selected mode, use it; otherwise use original
-    const modeId = selectedMode?.id || 'original';
+    const modeId = selectedMode?.id || 'normal';
     
-    // Get content from the selected mode/pack
-    const content = dilemmas[modeId] || dilemmas['original'];
+    const content = dilemmas[modeId] || dilemmas['normal'];
     content.forEach(q => {
       allQuestions.push(q);
     });
 
-    // Shuffle deck
     const shuffled = [...allQuestions].sort(() => Math.random() - 0.5);
-    setDeck(shuffled);
+    const selectedCards = shuffled.slice(0, 20);
+    setDeck(selectedCards);
     setUsedIds([]);
     setGameOver(false);
   };

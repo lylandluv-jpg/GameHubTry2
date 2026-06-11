@@ -9,9 +9,7 @@ import {
   ScrollView,
   TextInput,
   TouchableOpacity,
-  Alert,
-  Modal,
-  Pressable
+  Alert
 } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useRouter } from 'expo-router';
@@ -25,14 +23,10 @@ import PlayerChips from '../src/components/PlayerChips';
 type GameMode = 'simple' | 'challenger';
 
 const PACKS = [
-  { id: 'friends', name: 'Friends', color: modeColors.friends },
-  { id: 'boyfriend', name: 'Boyfriend', color: modeColors.boyfriend },
-  { id: 'girlfriend', name: 'Girlfriend', color: modeColors.girlfriend },
-  { id: 'couple', name: 'Couple', color: modeColors.couple },
+  { id: 'normal', name: 'Normal', color: modeColors.normal },
+  { id: 'kids', name: 'Kids', color: modeColors.kids },
   { id: 'teens', name: 'Teens', color: modeColors.teens },
   { id: 'party', name: 'Party', color: modeColors.party },
-  { id: 'drunk', name: 'Drunk', color: modeColors.drunk, warning: 'Adults only' },
-  { id: 'dirty', name: 'Dirty', color: modeColors.dirty, warning: 'Adults only' },
   { id: 'hot', name: 'Hot', color: modeColors.hot, warning: 'Adults only' },
   { id: 'extreme', name: 'Extreme', color: modeColors.extreme, warning: 'Adults only' },
   { id: 'disgusting', name: 'Disgusting', color: modeColors.disgusting, warning: 'Adults only' }
@@ -46,9 +40,6 @@ export default function MostLikelyToSetupScreen() {
   const [selectedMode, setSelectedModeState] = useState<GameMode | null>(null);
   const [playerName, setPlayerName] = useState('');
   const [selectedPacks, setSelectedPacks] = useState<string[]>([]);
-  const [showCustomModal, setShowCustomModal] = useState(false);
-  const [customStatement, setCustomStatement] = useState('');
-  const [customPackId, setCustomPackId] = useState<string | null>(null);
 
   useEffect(() => {
     animateFade();
@@ -92,33 +83,8 @@ export default function MostLikelyToSetupScreen() {
   };
 
   const handlePackToggle = (packId: string) => {
-    setSelectedPacks(prev => {
-      if (prev.includes(packId)) {
-        return prev.filter(id => id !== packId);
-      } else {
-        return [...prev, packId];
-      }
-    });
-  };
-
-  const handleAddCustomStatement = () => {
-    if (!customStatement.trim()) {
-      Alert.alert('Error', 'Please enter a statement');
-      return;
-    }
-
-    if (!customPackId) {
-      Alert.alert('Error', 'Please select a pack for this statement');
-      return;
-    }
-
-    // Store custom statement in session or local storage
-    // For now, we'll just show an alert that it's been added
-    // In a full implementation, you'd save this to AsyncStorage or a state management system
-    Alert.alert('Success', `Custom statement added to ${PACKS.find(p => p.id === customPackId)?.name} pack`);
-    setCustomStatement('');
-    setCustomPackId(null);
-    setShowCustomModal(false);
+    // Only allow single category selection
+    setSelectedPacks([packId]);
   };
 
   const handleNext = () => {
@@ -135,7 +101,7 @@ export default function MostLikelyToSetupScreen() {
     }
 
     if (selectedPacks.length === 0) {
-      Alert.alert('Error', 'Please select at least one pack');
+      Alert.alert('Error', 'Please select a category');
       return;
     }
 
@@ -234,15 +200,7 @@ export default function MostLikelyToSetupScreen() {
 
         {/* Pack Selection */}
         <Animated.View style={[styles.section, fadeStyle]}>
-          <View style={styles.packHeader}>
-            <Text style={styles.sectionTitle}>Select Packs</Text>
-            <TouchableOpacity
-              style={styles.addCustomButton}
-              onPress={() => setShowCustomModal(true)}
-            >
-              <Text style={styles.addCustomText}>+ Add Custom</Text>
-            </TouchableOpacity>
-          </View>
+          <Text style={styles.sectionTitle}>Select Category</Text>
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -284,72 +242,6 @@ export default function MostLikelyToSetupScreen() {
           style={styles.nextButton}
         />
       </View>
-
-      {/* Custom Statement Modal */}
-      <Modal
-        visible={showCustomModal}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setShowCustomModal(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
-            <Text style={styles.modalTitle}>Add Custom Statement</Text>
-            
-            <Text style={styles.modalLabel}>Select Pack:</Text>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.packSelectContainer}>
-              {PACKS.map((pack) => (
-                <TouchableOpacity
-                  key={pack.id}
-                  style={[
-                    styles.modalPackButton,
-                    customPackId === pack.id && styles.modalPackButtonActive,
-                    { borderColor: pack.color }
-                  ]}
-                  onPress={() => setCustomPackId(pack.id)}
-                >
-                  <Text style={[
-                    styles.modalPackButtonText,
-                    customPackId === pack.id && { color: pack.color }
-                  ]}>
-                    {pack.name}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
-
-            <Text style={styles.modalLabel}>Statement:</Text>
-            <TextInput
-              style={styles.modalInput}
-              placeholder="Enter 'Most likely to...' statement"
-              placeholderTextColor={theme.colors.textMuted}
-              value={customStatement}
-              onChangeText={setCustomStatement}
-              multiline
-              numberOfLines={4}
-            />
-
-            <View style={styles.modalButtons}>
-              <AnimatedButton
-                title="Cancel"
-                onPress={() => {
-                  setShowCustomModal(false);
-                  setCustomStatement('');
-                  setCustomPackId(null);
-                }}
-                variant="secondary"
-                style={styles.modalButton}
-              />
-              <AnimatedButton
-                title="Add"
-                onPress={handleAddCustomStatement}
-                variant="primary"
-                style={styles.modalButton}
-              />
-            </View>
-          </View>
-        </View>
-      </Modal>
     </View>
   );
 }
@@ -428,25 +320,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: theme.colors.border
   },
-  packHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: theme.spacing.md
-  },
-  addCustomButton: {
-    paddingHorizontal: theme.spacing.md,
-    paddingVertical: theme.spacing.sm,
-    borderRadius: theme.borderRadius.md,
-    backgroundColor: theme.colors.card,
-    borderWidth: 1,
-    borderColor: theme.colors.border
-  },
-  addCustomText: {
-    ...theme.typography.body,
-    color: theme.colors.success,
-    fontWeight: '600'
-  },
   packsContainer: {
     paddingRight: theme.spacing.md
   },
@@ -481,70 +354,5 @@ const styles = StyleSheet.create({
   },
   nextButton: {
     paddingVertical: theme.spacing.md
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: theme.colors.overlay,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: theme.spacing.lg
-  },
-  modalContent: {
-    backgroundColor: theme.colors.card,
-    borderRadius: theme.borderRadius.lg,
-    padding: theme.spacing.xl,
-    width: '100%',
-    maxWidth: 400,
-    ...theme.shadows.lg
-  },
-  modalTitle: {
-    ...theme.typography.h2,
-    color: theme.colors.text,
-    marginBottom: theme.spacing.lg,
-    textAlign: 'center'
-  },
-  modalLabel: {
-    ...theme.typography.body,
-    color: theme.colors.text,
-    marginBottom: theme.spacing.sm,
-    marginTop: theme.spacing.md
-  },
-  packSelectContainer: {
-    marginBottom: theme.spacing.md
-  },
-  modalPackButton: {
-    paddingHorizontal: theme.spacing.md,
-    paddingVertical: theme.spacing.sm,
-    borderRadius: theme.borderRadius.md,
-    borderWidth: 2,
-    marginRight: theme.spacing.sm,
-    backgroundColor: theme.colors.cardDark
-  },
-  modalPackButtonActive: {
-    backgroundColor: theme.colors.background
-  },
-  modalPackButtonText: {
-    ...theme.typography.body,
-    color: theme.colors.text,
-    fontWeight: '600'
-  },
-  modalInput: {
-    ...theme.typography.body,
-    backgroundColor: theme.colors.background,
-    color: theme.colors.text,
-    padding: theme.spacing.md,
-    borderRadius: theme.borderRadius.md,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    minHeight: 100,
-    textAlignVertical: 'top'
-  },
-  modalButtons: {
-    flexDirection: 'row',
-    gap: theme.spacing.md,
-    marginTop: theme.spacing.lg
-  },
-  modalButton: {
-    flex: 1
   }
 });

@@ -23,17 +23,9 @@ import PlayerChips from '../src/components/PlayerChips';
 type GameMode = 'simple' | 'challenger';
 
 const PACKS = [
-  { id: 'friends', name: 'Friends', color: modeColors.friends },
-  { id: 'boyfriend', name: 'Boyfriend', color: modeColors.boyfriend },
-  { id: 'girlfriend', name: 'Girlfriend', color: modeColors.girlfriend },
-  { id: 'couple', name: 'Couple', color: modeColors.couple },
-  { id: 'teens', name: 'Teens', color: modeColors.teens },
-  { id: 'party', name: 'Party', color: modeColors.party },
-  { id: 'drunk', name: 'Drunk', color: modeColors.drunk, warning: 'Adults only' },
-  { id: 'dirty', name: 'Dirty', color: modeColors.dirty, warning: 'Adults only' },
-  { id: 'hot', name: 'Hot', color: modeColors.hot, warning: 'Adults only' },
-  { id: 'extreme', name: 'Extreme', color: modeColors.extreme, warning: 'Adults only' },
-  { id: 'disgusting', name: 'Disgusting', color: modeColors.disgusting, warning: 'Adults only' }
+  { id: 'warmup', name: 'Phase 1: The Warm-Up', color: modeColors.warmup },
+  { id: 'digital-chaos', name: 'Phase 2: Digital Chaos', color: modeColors['digital-chaos'] },
+  { id: 'spicy-stuff', name: 'Phase 3: The Spicy Stuff', color: modeColors['spicy-stuff'], warning: 'Adults only' }
 ];
 
 export default function DoOrDrinkSetupScreen() {
@@ -87,13 +79,12 @@ export default function DoOrDrinkSetupScreen() {
   };
 
   const handlePackToggle = (packId: string) => {
-    setSelectedPacksState(prev => {
-      if (prev.includes(packId)) {
-        return prev.filter(id => id !== packId);
-      } else {
-        return [...prev, packId];
-      }
-    });
+    // Only allow single pack selection
+    if (selectedPacks.includes(packId)) {
+      setSelectedPacksState([]);
+    } else {
+      setSelectedPacksState([packId]);
+    }
   };
 
   const handleNext = () => {
@@ -109,8 +100,8 @@ export default function DoOrDrinkSetupScreen() {
       }
     }
 
-    if (selectedPacks.length === 0) {
-      Alert.alert('Error', 'Please select at least one pack');
+    if (selectedPacks.length !== 1) {
+      Alert.alert('Error', 'Please select exactly one pack');
       return;
     }
 
@@ -128,7 +119,7 @@ export default function DoOrDrinkSetupScreen() {
     router.push('/do-or-drink' as any);
   };
 
-  const canProceed = selectedMode !== null && selectedPacks.length > 0 && 
+  const canProceed = selectedMode !== null && selectedPacks.length === 1 &&
     (selectedMode === 'simple' || (session && session.players.length >= 2));
 
   return (
@@ -210,7 +201,7 @@ export default function DoOrDrinkSetupScreen() {
 
         {/* Pack Selection */}
         <Animated.View style={[styles.section, fadeStyle]}>
-          <Text style={styles.sectionTitle}>Select Packs</Text>
+          <Text style={styles.sectionTitle}>Select Phase</Text>
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}

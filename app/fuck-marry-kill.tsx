@@ -23,7 +23,7 @@ import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { theme } from '../src/systems/ThemeSystem';
 import { useGameSession } from '../src/systems/GameSessionContext';
-import { getCardsFromCategories } from '../src/games/fuck-marry-kill/content';
+import { getRandomCombos } from '../src/games/fuck-marry-kill/content';
 import { FuckMarryKillCard } from '../src/types';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
@@ -159,13 +159,11 @@ export default function FuckMarryKillGame() {
   }, []);
 
   const initializeDeck = () => {
-    // Use selected categories from context, or default to all categories
-    const categoryIds = selectedCategories.length > 0 ? selectedCategories : ['music', 'hollywood'];
-    const allCards = getCardsFromCategories(categoryIds);
+    // Use selected category from context, or default to first category
+    const categoryId = selectedCategories.length > 0 ? selectedCategories[0] : 'current_pop_stars';
+    const allCards = getRandomCombos(categoryId, 5);
     
-    // Shuffle deck
-    const shuffled = [...allCards].sort(() => Math.random() - 0.5);
-    setDeck(shuffled);
+    setDeck(allCards);
     setGameOver(false);
   };
 

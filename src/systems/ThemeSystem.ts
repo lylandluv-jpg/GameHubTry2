@@ -157,18 +157,17 @@ export const gameColors = {
 
 // Mode-specific accent colors
 export const modeColors: Record<string, string> = {
-  original: '#3498DB',
-  friends: '#9B59B6',
-  boyfriend: '#E74C3C',
-  girlfriend: '#FF69B4',
-  couple: '#FF1493',
+  normal: '#2ECC71',
+  kids: '#E91E8C',
   teens: '#1ABC9C',
   party: '#F39C12',
-  drunk: '#E67E22',
-  dirty: '#C0392B',
   hot: '#FF4500',
   extreme: '#8B0000',
-  disgusting: '#556B2F'
+  disgusting: '#556B2F',
+  // Do or Drink phases
+  warmup: '#4ECDC4',
+  'digital-chaos': '#F39C12',
+  'spicy-stuff': '#FF4500'
 };
 
 // Get gradient for a game

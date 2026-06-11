@@ -25,17 +25,13 @@ import PlayerChips from '../src/components/PlayerChips';
 type GameMode = 'simple' | 'challenger';
 
 const PACKS = [
-  { id: 'friends', name: 'Friends', color: modeColors.friends },
-  { id: 'boyfriend', name: 'Boyfriend', color: modeColors.boyfriend },
-  { id: 'girlfriend', name: 'Girlfriend', color: modeColors.girlfriend },
-  { id: 'couple', name: 'Couple', color: modeColors.couple },
-  { id: 'teens', name: 'Teens', color: modeColors.teens },
-  { id: 'party', name: 'Party', color: modeColors.party },
-  { id: 'drunk', name: 'Drunk', color: modeColors.drunk, warning: 'Adults only' },
-  { id: 'dirty', name: 'Dirty', color: modeColors.dirty, warning: 'Adults only' },
-  { id: 'hot', name: 'Hot', color: modeColors.hot, warning: 'Adults only' },
-  { id: 'extreme', name: 'Extreme', color: modeColors.extreme, warning: 'Adults only' },
-  { id: 'disgusting', name: 'Disgusting', color: modeColors.disgusting, warning: 'Adults only' }
+  { id: 'Normal', name: 'Normal', color: modeColors.Normal },
+  { id: 'Kids', name: 'Kids', color: modeColors.Kids },
+  { id: 'Teens', name: 'Teens', color: modeColors.Teens },
+  { id: 'Party', name: 'Party', color: modeColors.Party },
+  { id: 'Hot', name: 'Hot', color: modeColors.Hot, warning: 'Adults only' },
+  { id: 'Extreme', name: 'Extreme', color: modeColors.Extreme, warning: 'Adults only' },
+  { id: 'Disgusting', name: 'Disgusting', color: modeColors.Disgusting, warning: 'Adults only' }
 ];
 
 export default function NeverHaveIEverSetupScreen() {
@@ -45,7 +41,7 @@ export default function NeverHaveIEverSetupScreen() {
 
   const [selectedMode, setSelectedModeState] = useState<GameMode | null>(null);
   const [playerName, setPlayerName] = useState('');
-  const [selectedPacks, setSelectedPacks] = useState<string[]>([]);
+  const [selectedPack, setSelectedPack] = useState<string | null>(null);
   const [showCustomModal, setShowCustomModal] = useState(false);
   const [customStatement, setCustomStatement] = useState('');
   const [customPackId, setCustomPackId] = useState<string | null>(null);
@@ -91,14 +87,8 @@ export default function NeverHaveIEverSetupScreen() {
     removePlayer(playerId);
   };
 
-  const handlePackToggle = (packId: string) => {
-    setSelectedPacks(prev => {
-      if (prev.includes(packId)) {
-        return prev.filter(id => id !== packId);
-      } else {
-        return [...prev, packId];
-      }
-    });
+  const handlePackSelect = (packId: string) => {
+    setSelectedPack(packId);
   };
 
   const handleAddCustomStatement = () => {
@@ -134,15 +124,13 @@ export default function NeverHaveIEverSetupScreen() {
       }
     }
 
-    if (selectedPacks.length === 0) {
-      Alert.alert('Error', 'Please select at least one pack');
+    if (selectedPack === null) {
+      Alert.alert('Error', 'Please select a pack');
       return;
     }
 
     // Set selected mode for game context
-    // For now, we'll use the first selected pack as the mode
-    // In a full implementation, you'd combine packs
-    const modeId = selectedPacks[0];
+    const modeId = selectedPack;
     setSelectedMode({
       id: modeId,
       name: PACKS.find(p => p.id === modeId)?.name || 'Custom',
@@ -153,7 +141,7 @@ export default function NeverHaveIEverSetupScreen() {
     router.push('/never-have-i-ever' as any);
   };
 
-  const canProceed = selectedMode !== null && selectedPacks.length > 0 && 
+  const canProceed = selectedMode !== null && selectedPack !== null &&
     (selectedMode === 'simple' || (session && session.players.length >= 2));
 
   return (
@@ -254,18 +242,20 @@ export default function NeverHaveIEverSetupScreen() {
                 key={pack.id}
                 style={[
                   styles.packButton,
-                  selectedPacks.includes(pack.id) && styles.packButtonActive,
+                  selectedPack === pack.id && styles.packButtonActive,
                   { borderColor: pack.color }
                 ]}
-                onPress={() => handlePackToggle(pack.id)}
+                onPress={() => handlePackSelect(pack.id)}
               >
                 <Text style={[
                   styles.packButtonText,
-                  selectedPacks.includes(pack.id) && { color: pack.color }
+                  selectedPack === pack.id && { color: pack.color }
                 ]}>
                   {pack.name}
                 </Text>
-                {pack.warning && (
+                {selectedPack === pack.id ? (
+                  <Text style={styles.packCheck}>✓</Text>
+                ) : pack.warning && (
                   <Text style={styles.packWarning}>⚠️</Text>
                 )}
               </TouchableOpacity>
@@ -471,6 +461,12 @@ const styles = StyleSheet.create({
   },
   packWarning: {
     fontSize: 10,
+    marginTop: 2
+  },
+  packCheck: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: theme.colors.success,
     marginTop: 2
   },
   buttonContainer: {

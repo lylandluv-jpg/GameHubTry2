@@ -12,92 +12,15 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { theme } from '../src/systems/ThemeSystem';
+import { useGameSession } from '../src/systems/GameSessionContext';
+import { getRandomStatements, DATA } from '../src/games/info-vs-infox/content';
 import AnimatedButton from '../src/components/AnimatedButton';
-
-/* ---------------- DATA ---------------- */
-
-const DATA = [
-  {
-    text: "Wombats are the only known animal in the world that produce cube-shaped poop.",
-    answer: "INFO",
-    explanation: "It's true. They use their cubic droppings to mark territory, and the shape prevents the poop from rolling down hills."
-  },
-  {
-    text: "The Great Wall of China is the only man-made object visible from the Moon with the naked eye.",
-    answer: "INFOX",
-    explanation: "This is a myth. You cannot see the Great Wall from the Moon without a telescope."
-  },
-  {
-    text: "Oxford University in England is older than the Aztec Empire.",
-    answer: "INFO",
-    explanation: "Teaching at Oxford began as early as 1096. The Aztec Empire didn't originate until the 1300s."
-  },
-  {
-    text: "Bulls are enraged by the color red.",
-    answer: "INFOX",
-    explanation: "Bulls are colorblind to red. They are angered by the waving motion, not the color."
-  },
-  {
-    text: "Bananas are naturally radioactive.",
-    answer: "INFO",
-    explanation: "They contain Potassium-40, a radioactive isotope."
-  },
-  {
-    text: "NASA spent millions developing a space pen while Russians used pencils.",
-    answer: "INFOX",
-    explanation: "Graphite pencils are dangerous in space. Both later adopted the Fisher Space Pen."
-  },
-  {
-    text: "A single day on Venus is longer than a year on Venus.",
-    answer: "INFO",
-    explanation: "Venus takes 243 Earth days to rotate but only 225 days to orbit the sun."
-  },
-  {
-    text: "Sharks are the only animals that cannot get cancer.",
-    answer: "INFOX",
-    explanation: "Sharks do get cancer. This myth was popularized to sell shark cartilage."
-  },
-  {
-    text: "Cleopatra lived closer to the Moon landing than to the Great Pyramid.",
-    answer: "INFO",
-    explanation: "The Great Pyramid was built around 2560 BC. Cleopatra died in 30 BC."
-  },
-  {
-    text: "Different parts of the tongue taste different flavors.",
-    answer: "INFOX",
-    explanation: "All taste buds can taste all flavors."
-  },
-  {
-    text: "A fluffy white cloud can weigh over a million pounds.",
-    answer: "INFO",
-    explanation: "A medium-sized cloud can weigh over a million kilograms."
-  },
-  {
-    text: "Goldfish have a memory span of only three seconds.",
-    answer: "INFOX",
-    explanation: "Goldfish can remember things for months."
-  },
-  {
-    text: "Botanically, strawberries are not berries but bananas are.",
-    answer: "INFO",
-    explanation: "In botany, a berry comes from a single flower with one ovary."
-  },
-  {
-    text: "Lightning never strikes the same place twice.",
-    answer: "INFOX",
-    explanation: "Lightning frequently strikes the same place multiple times."
-  },
-  {
-    text: "Chainsaws were originally invented for childbirth.",
-    answer: "INFO",
-    explanation: "They were originally hand-cranked tools used in childbirth procedures."
-  }
-];
 
 const { width, height } = Dimensions.get('window');
 
 export default function InfoVsInfoxGame() {
   const router = useRouter();
+  const { selectedCategories } = useGameSession();
   const [phase, setPhase] = useState("INTRO"); // INTRO, PLAYING, REVEAL, END
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -105,12 +28,14 @@ export default function InfoVsInfoxGame() {
   const [outcome, setOutcome] = useState<string | null>(null); // CORRECT, WRONG, FAILED
   const [timeLeft, setTimeLeft] = useState(15);
 
-  // Shuffle Data on Mount
+  // Get random statements from selected category on mount
   const [shuffledData, setShuffledData] = useState<any[]>([]);
 
   useEffect(() => {
-    setShuffledData([...DATA].sort(() => Math.random() - 0.5));
-  }, []);
+    const selectedCategory = selectedCategories && selectedCategories[0];
+    const statements = getRandomStatements(selectedCategory, 10);
+    setShuffledData(statements.sort(() => Math.random() - 0.5));
+  }, [selectedCategories]);
 
   // Animations
   const introAnim = useRef(new Animated.Value(0)).current;
@@ -229,20 +154,36 @@ export default function InfoVsInfoxGame() {
       <View style={styles.container}>
         <View style={styles.endContainer}>
           <Text style={styles.endTitle}>Verification Complete</Text>
-          <Text style={styles.scoreText}>{score} <Text style={styles.scoreTotal}>/ {DATA.length}</Text></Text>
+          <Text style={styles.scoreText}>{score} <Text style={styles.scoreTotal}>/ {shuffledData.length}</Text></Text>
           <Text style={styles.verdictText}>{label}</Text>
 
           <AnimatedButton
             title="Verify Again"
             onPress={() => {
+              const selectedCategory = selectedCategories && selectedCategories[0];
+              const statements = getRandomStatements(selectedCategory, 10);
+              setShuffledData(statements.sort(() => Math.random() - 0.5));
               setIndex(0);
               setScore(0);
               setPhase("PLAYING");
               setTimeLeft(15);
-              setShuffledData([...DATA].sort(() => Math.random() - 0.5));
             }}
             variant="primary"
             style={styles.playAgainButton}
+          />
+
+          <AnimatedButton
+            title="Change Category"
+            onPress={() => router.push('/info-vs-infox-setup' as any)}
+            variant="secondary"
+            style={styles.menuButton}
+          />
+
+          <AnimatedButton
+            title="Main Menu"
+            onPress={() => router.push('/' as any)}
+            variant="secondary"
+            style={styles.menuButton}
           />
         </View>
       </View>
@@ -293,11 +234,11 @@ export default function InfoVsInfoxGame() {
           ]}
         >
           <View style={styles.cardHeader}>
-            <Text style={styles.cardHeaderText}>CLAIM {index + 1}/{DATA.length}</Text>
+            <Text style={styles.cardHeaderText}>CLAIM {index + 1}/{shuffledData.length}</Text>
             <Text style={styles.timerText}>⏱️ {timeLeft}s</Text>
           </View>
 
-          <Text style={styles.statementText}>"{currentCard?.text}"</Text>
+           <Text style={styles.statementText}>{currentCard?.text}</Text>
         </Animated.View>
 
         {/* Controls / Reveal */}
@@ -430,6 +371,11 @@ const styles = StyleSheet.create({
   playAgainButton: {
     paddingVertical: 16,
     paddingHorizontal: 32
+  },
+  menuButton: {
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    marginTop: 12
   },
   flashOverlay: {
     ...StyleSheet.absoluteFillObject,

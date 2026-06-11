@@ -23,30 +23,12 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useRouter } from 'expo-router';
 import { theme } from '../src/systems/ThemeSystem';
 import { useGameSession } from '../src/systems/GameSessionContext';
+import { getRandomStatements } from '../src/games/most-likely-to/content';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 const CARD_WIDTH = Math.min(SCREEN_WIDTH * 0.9, 340);
 const CARD_HEIGHT = 420;
 const SWIPE_THRESHOLD = SCREEN_WIDTH * 0.25;
-
-// Default questions - in a full implementation, these would come from content files
-const DEFAULT_QUESTIONS = [
-  'Who is most likely to get turned on while watching a horror movie?',
-  'Who is most likely to fantasize about a friend\'s partner?',
-  'Who is most likely to ever consider swinging or polyamory?',
-  'Who is most likely to pay for porn?',
-  'Who is most likely to cheat on their partner?',
-  'Who is most likely to have a one-night stand?',
-  'Who is most likely to send a nude photo?',
-  'Who is most likely to hook up with a stranger?',
-  'Who is most likely to have a threesome?',
-  'Who is most likely to watch porn daily?',
-  'Who is most likely to have sex in public?',
-  'Who is most likely to have a secret crush?',
-  'Who is most likely to get drunk and make bad decisions?',
-  'Who is most likely to sleep with their best friend?',
-  'Who is most likely to have a wild night they regret?'
-];
 
 interface CardProps {
   question: string;
@@ -166,11 +148,10 @@ export default function MostLikelyToGame() {
   }, [selectedCategories]);
 
   const initializeDeck = () => {
-    // In a full implementation, you would load questions based on selectedCategories
-    // For now, use default questions
-    const questions = [...DEFAULT_QUESTIONS];
-    const shuffled = [...questions].sort(() => Math.random() - 0.5);
-    setDeck(shuffled);
+    // Use the selected category (only one category allowed)
+    const category = selectedCategories[0] || 'normal';
+    const questions = getRandomStatements(category, 10);
+    setDeck(questions);
     setGameOver(false);
   };
 
