@@ -216,7 +216,7 @@ export default function WouldYouRatherGame() {
     });
 
     const shuffled = [...allQuestions].sort(() => Math.random() - 0.5);
-    const selectedCards = shuffled.slice(0, 20);
+    const selectedCards = shuffled.slice(0, 10);
     setDeck(selectedCards);
     setUsedIds([]);
     setGameOver(false);

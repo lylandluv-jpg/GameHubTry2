@@ -256,9 +256,9 @@ export default function NeverHaveIEverGame() {
       });
     });
 
-    // Pick 20 random statements from the selected category
+    // Pick 10 random statements from the selected category
     const shuffled = [...allStatements].sort(() => Math.random() - 0.5);
-    const selected = shuffled.slice(0, 20);
+    const selected = shuffled.slice(0, 10);
     setDeck(selected);
     setUsedIds([]);
     setGameOver(false);

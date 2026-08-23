@@ -1,31 +1,9 @@
 {
   "expo": {
-    "name": "GameHub",
-    "slug": "gamehub",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "userInterfaceStyle": "dark",
-    "splash": {
-      "backgroundColor": "#1a1a2e"
-    },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
-    "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.gamehub.app"
-    },
-    "android": {
-      "package": "com.gamehub.app"
-    },
-    "web": {},
-    "scheme": "gamehub",
-    "plugins": [
-      "expo-router"
-    ],
-    "experiments": {
-      "typedRoutes": true
-    },
-    "jsEngine": "hermes"
+    "extra": {
+      "eas": {
+        "projectId": "fb6c9bd5-cefc-4e57-a0b7-32d8dbd66989"
+      }
+    }
   }
 }
