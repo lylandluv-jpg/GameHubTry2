@@ -42,7 +42,11 @@ const gameCardMeta: Record<string, { shortDescription: string; badge?: 'New!' | 
   blabble: { shortDescription: 'Unscramble the phrase and yell it out first to score.' },
   thumbs_up_thumbs_down: { shortDescription: 'Match the majority—thumbs up or down. Predict the group!' },
   impostor: { shortDescription: 'A social deduction game where everyone knows the secret word except the impostors.' },
-  word_wizards: { shortDescription: 'A team guessing game with creative expression modes — explain, act, draw, hum and more!', badge: 'New!' }
+  word_wizards: { shortDescription: 'A team guessing game with creative expression modes — explain, act, draw, hum and more!', badge: 'New!' },
+  matching_tiles: { shortDescription: 'Flip two tiles, unlock a consensual challenge, and chase the most pairs.', badge: 'New!' },
+  rapid_fire_challenge: { shortDescription: 'Name 3 things in 5 seconds. The group decides if you made it.', badge: 'New!' },
+  uncensored_couples: { shortDescription: 'Pass-and-play couple quiz. Predict each other and reveal your match.', badge: 'New!' },
+  anonymous_roast_battle: { shortDescription: 'Secret roasts, anonymous reveals, and a vote for the sharpest line.', badge: 'New!' }
 };
 
 function getGameDescription(game: GameSpec): string {
@@ -54,6 +58,111 @@ function getGameBadge(game: GameSpec): 'New!' | 'Updated!' | undefined {
 
 // Game specifications
 const games: GameSpec[] = [
+  {
+    id: 'anonymous_roast_battle',
+    name: 'Anonymous Roast Battle',
+    category: 'Party',
+    modes: [
+      { id: 'friendly', name: 'Friendly', accentColor: '#FDFD4E' },
+      { id: 'savage', name: 'Savage', accentColor: '#9D36F6' },
+      { id: 'uncensored', name: 'Uncensored', accentColor: '#551080', warning: 'Adults only' }
+    ],
+    rules: [
+      'Choose a guest of honor',
+      'Each player secretly writes one roast',
+      'Roasts are shuffled and read with no names attached',
+      'Everyone votes for the funniest roast',
+      'Authors are revealed only after the votes are locked'
+    ],
+    setupConstraints: {
+      minPlayers: 3,
+      maxPlayers: 16,
+      requiresModeSelection: true,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 5 }
+  },
+  {
+    id: 'uncensored_couples',
+    name: 'Uncensored Couples',
+    category: 'Party',
+    modes: [
+      { id: 'fun', name: 'Fun & Personal', accentColor: '#FDFD4E' },
+      { id: 'romantic', name: 'Romantic & Flirty', accentColor: '#FF8AD8' },
+      { id: 'uncensored', name: 'Uncensored', accentColor: '#FF4B5C', warning: 'Adults only' },
+      { id: 'mixed', name: 'Mixed', accentColor: '#9D36F6', warning: 'Adults only' }
+    ],
+    rules: [
+      'Partner A answers privately',
+      'Partner B predicts those answers',
+      'Matching answers score one point',
+      'Skipped questions stay out of the percentage',
+      'See your compatibility at the end'
+    ],
+    setupConstraints: {
+      minPlayers: 2,
+      maxPlayers: 2,
+      requiresModeSelection: true,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'score' }
+  },
+  {
+    id: 'matching_tiles',
+    name: 'Matching Tiles',
+    category: 'Party',
+    modes: [
+      { id: 'flirty', name: 'Flirty', accentColor: '#FDFD4E' },
+      { id: 'spicy', name: 'Spicy', accentColor: '#A020F0', warning: 'Adults only' },
+      { id: 'extreme', name: 'Extreme', accentColor: '#551080', warning: 'Adults only' }
+    ],
+    rules: [
+      'Players take turns flipping two tiles',
+      'A match unlocks a challenge the finder can do or assign',
+      'Anyone can skip a challenge with no penalty',
+      'Matched tiles stay face up',
+      'The most pairs wins, and ties share the win'
+    ],
+    setupConstraints: {
+      minPlayers: 2,
+      maxPlayers: Infinity,
+      requiresModeSelection: true,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'score' }
+  },
+  {
+    id: 'rapid_fire_challenge',
+    name: 'Rapid-Fire',
+    category: 'Party',
+    modes: [
+      { id: 'fun', name: 'Fun & Embarrassing', accentColor: '#FDFD4E' },
+      { id: 'spicy', name: 'Flirty & Spicy', accentColor: '#FF6B9D', warning: 'Adults only' },
+      { id: 'extreme', name: 'Extreme 18+', accentColor: '#FF3B4A', warning: 'Adults only' }
+    ],
+    rules: [
+      'Players take turns on one phone',
+      'Name 3 things before the timer hits zero',
+      'The group judges whether the answers count',
+      'A valid finish scores, a miss scores nothing',
+      'Highest score wins, and ties share the crown'
+    ],
+    setupConstraints: {
+      minPlayers: 2,
+      maxPlayers: Infinity,
+      requiresModeSelection: true,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds' }
+  },
   {
     id: 'truth_or_dare',
     name: 'Truth or Dare',
@@ -1034,7 +1143,15 @@ export default function DashboardScreen() {
   });
 
   const handleGamePress = (gameId: GameId) => {
-    if (gameId === 'truth_or_dare') {
+    if (gameId === 'anonymous_roast_battle') {
+      router.push('/anonymous-roast-battle-rules' as any);
+    } else if (gameId === 'uncensored_couples') {
+      router.push('/uncensored-couples-rules' as any);
+    } else if (gameId === 'matching_tiles') {
+      router.push('/matching-tiles-rules' as any);
+    } else if (gameId === 'rapid_fire_challenge') {
+      router.push('/rapid-fire-challenge-rules' as any);
+    } else if (gameId === 'truth_or_dare') {
       // New Truth or Dare flow: rules -> setup -> game
       router.push('/truth-or-dare-rules' as any);
     } else if (gameId === 'never_have_i_ever') {

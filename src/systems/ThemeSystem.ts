@@ -142,6 +142,7 @@ export const gameColors = {
   info_vs_infox: '#0984e3',
   fun_trivia: '#4B0082',
   rapid_fire: '#8A2BE2',
+  rapid_fire_challenge: '#9D36F6',
   sticky_situation: '#A020F0',
   charades: '#9D36F6',
   pig: '#FF8C42',
@@ -152,7 +153,10 @@ export const gameColors = {
   blabble: '#9D36F6',
   thumbs_up_thumbs_down: '#9D36F6',
   impostor: '#FF5722',
-  word_wizards: '#F5A623'
+  word_wizards: '#F5A623',
+  matching_tiles: '#A020F0',
+  uncensored_couples: '#9D36F6',
+  anonymous_roast_battle: '#9D36F6'
 };
 
 // Mode-specific accent colors

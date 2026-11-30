@@ -9,4 +9,4 @@ jest.mock('react-native-reanimated', () => {
 });
 
 // Mock react-native modules
-jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
+jest.mock('react-native/src/private/animated/NativeAnimatedHelper');
