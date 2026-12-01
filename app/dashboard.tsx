@@ -50,6 +50,13 @@ const gameCardMeta: Record<string, { shortDescription: string; badge?: 'New!' | 
   hot_takes: { shortDescription: 'A spicy opinion drops. Pick a side. The minority defends it.', badge: 'New!' },
   werewolf: { shortDescription: 'Night and day on one phone. Secret roles, a hunt, then a village vote.', badge: 'New!' },
   most_likely_to_drink: { shortDescription: 'A situation appears. The room points, and that player drinks.', badge: 'New!' },
+  seven_second_tension: { shortDescription: 'Two players, seven seconds, one tiny challenge. The room votes pass or fail.', badge: 'New!' },
+  secret_pick: { shortDescription: 'Everyone secretly taps one name. Only mutual picks get the spotlight.', badge: 'New!' },
+  spicy_scattergories: { shortDescription: 'A letter and a spicy category. Unique answers score. Duplicates drink.', badge: 'New!' },
+  rank_the_room: { shortDescription: 'Secretly rank the room. The app shows who agrees and where it splits.', badge: 'New!' },
+  flirt_or_fault: { shortDescription: 'Deliver a bold line to someone you pick, or take the sip.', badge: 'New!' },
+  confessional_count: { shortDescription: 'Spicy yes or no. Private taps. The room only sees the count.', badge: 'New!' },
+  two_truths_after_dark: { shortDescription: 'Two truths, one lie. Wrong guesses drink; catch the lie and the storyteller drinks.', badge: 'New!' },
   chain_reaction: { shortDescription: 'A word is shown. Say a related word in three seconds. A repeat or a stall loses.', badge: 'New!' },
   ride_the_bus: { shortDescription: 'A short card run: red or black, higher or lower, inside or outside, then the suit.', badge: 'New!' },
   first_to_five: { shortDescription: 'A topic appears. The first player to name five scores.', badge: 'New!' },
@@ -72,6 +79,174 @@ function getGameBadge(game: GameSpec): 'New!' | 'Updated!' | undefined {
 
 // Game specifications
 const games: GameSpec[] = [
+  {
+    id: 'seven_second_tension',
+    name: 'Seven-Second Tension',
+    category: 'Party',
+    modes: [
+      { id: 'after_dark', name: 'After Dark', accentColor: '#E11D48', warning: 'Adults only' }
+    ],
+    rules: [
+      'Two players get one tiny challenge. Eye contact, a whisper, a straight face.',
+      'The phone counts seven seconds. The pair plays it in front of the room.',
+      'Everyone else votes pass or fail. A tie is a fail.',
+      'Pass gives both players a point. Fail means both take a sip.',
+      'No full dare deck. If it breaks, the room already knows.'
+    ],
+    setupConstraints: {
+      minPlayers: 3,
+      maxPlayers: 12,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 6 }
+  },
+  {
+    id: 'secret_pick',
+    name: 'Secret Pick',
+    category: 'Party',
+    modes: [
+      { id: 'after_dark', name: 'After Dark', accentColor: '#7C3AED', warning: 'Adults only' }
+    ],
+    rules: [
+      'A prompt appears, like who you would disappear with for an hour.',
+      'Pass the phone. Each player secretly taps one other name.',
+      'Mutual picks get a spotlight and a point each.',
+      'Everyone else stays hidden.',
+      'A player can take a sip to peek at one hidden pick. Then move on.'
+    ],
+    setupConstraints: {
+      minPlayers: 3,
+      maxPlayers: 10,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 6 }
+  },
+  {
+    id: 'spicy_scattergories',
+    name: 'Spicy Scattergories',
+    category: 'Party',
+    modes: [
+      { id: 'after_dark', name: 'After Dark', accentColor: '#EA580C', warning: 'Adults only' }
+    ],
+    rules: [
+      'A letter and a category hit the screen. You get twenty seconds.',
+      'Pass the phone and type one answer that starts with that letter.',
+      'Unique answers score a point.',
+      'Matching answers drink. So do blanks and answers on the wrong letter.',
+      'Faster than a long list game, and the categories stay messy.'
+    ],
+    setupConstraints: {
+      minPlayers: 2,
+      maxPlayers: 10,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 6 }
+  },
+  {
+    id: 'rank_the_room',
+    name: 'Rank the Room',
+    category: 'Party',
+    modes: [
+      { id: 'after_dark', name: 'After Dark', accentColor: '#BE185D', warning: 'Adults only' }
+    ],
+    rules: [
+      'A prompt hits the screen. Best flirt. Worst text-back. Most unhinged ex energy.',
+      'Pass the phone. Each player secretly orders everyone else, best fit at the top.',
+      'Nobody debates out loud yet. Lock the order one tap at a time.',
+      'When everyone is done, the app shows where the room agrees and where it splits.',
+      'No scores. Just the judgment map, then the next prompt.'
+    ],
+    setupConstraints: {
+      minPlayers: 3,
+      maxPlayers: 8,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 6 }
+  },
+  {
+    id: 'flirt_or_fault',
+    name: 'Flirt or Fault',
+    category: 'Party',
+    modes: [
+      { id: 'after_dark', name: 'After Dark', accentColor: '#DB2777', warning: 'Adults only' }
+    ],
+    rules: [
+      'A bold or cringe line appears. One player is up.',
+      'Deliver it to someone you pick, or take the sip on the card.',
+      'No forced kiss. No spin. Just performance or penalty.',
+      'The performer rotates each round.',
+      'Opting out is always on the table.'
+    ],
+    setupConstraints: {
+      minPlayers: 2,
+      maxPlayers: 10,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 8 }
+  },
+  {
+    id: 'confessional_count',
+    name: 'Confessional Count',
+    category: 'Party',
+    modes: [
+      { id: 'after_dark', name: 'After Dark', accentColor: '#881337', warning: 'Adults only' }
+    ],
+    rules: [
+      'A spicy yes or no appears. Everyone else looks away.',
+      'Pass the phone. Each player locks yes or no in private.',
+      'The app shows only the count, like 4 of you said yes.',
+      'Keep it secret and move on, or someone drinks to reveal names.',
+      'Reveals are optional. The tally is the point.'
+    ],
+    setupConstraints: {
+      minPlayers: 3,
+      maxPlayers: 10,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 8 }
+  },
+  {
+    id: 'two_truths_after_dark',
+    name: 'Two Truths, One Lie: After Dark',
+    category: 'Party',
+    modes: [
+      { id: 'after_dark', name: 'After Dark', accentColor: '#6D28D9', warning: 'Adults only' }
+    ],
+    rules: [
+      'One player is the storyteller. They lock in two truths and one lie about dating, crushes, or awkward nights.',
+      'The room hears all three statements. No clues yet.',
+      'Pass the phone. Everyone else privately picks the lie.',
+      'Wrong guesses drink. If anyone catches the lie, the storyteller drinks too.',
+      'The storyteller rotates each round.'
+    ],
+    setupConstraints: {
+      minPlayers: 3,
+      maxPlayers: 10,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 5 }
+  },
   {
     id: 'chain_reaction',
     name: 'Chain Reaction',
@@ -1499,7 +1674,21 @@ export default function DashboardScreen() {
   });
 
   const handleGamePress = (gameId: GameId) => {
-    if (gameId === 'chain_reaction') {
+    if (gameId === 'seven_second_tension') {
+      router.push('/seven-second-tension-rules' as any);
+    } else if (gameId === 'secret_pick') {
+      router.push('/secret-pick-rules' as any);
+    } else if (gameId === 'spicy_scattergories') {
+      router.push('/spicy-scattergories-rules' as any);
+    } else if (gameId === 'rank_the_room') {
+      router.push('/rank-the-room-rules' as any);
+    } else if (gameId === 'flirt_or_fault') {
+      router.push('/flirt-or-fault-rules' as any);
+    } else if (gameId === 'confessional_count') {
+      router.push('/confessional-count-rules' as any);
+    } else if (gameId === 'two_truths_after_dark') {
+      router.push('/two-truths-after-dark-rules' as any);
+    } else if (gameId === 'chain_reaction') {
       router.push('/chain-reaction-rules' as any);
     } else if (gameId === 'ride_the_bus') {
       router.push('/ride-the-bus-rules' as any);

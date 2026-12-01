@@ -1,0 +1,1 @@
+export { default } from '../src/games/two-truths-after-dark/TwoTruthsScreen';

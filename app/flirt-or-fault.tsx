@@ -1,0 +1,1 @@
+export { default } from '../src/games/flirt-or-fault/FlirtOrFaultScreen';

@@ -1,0 +1,117 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import React, { useMemo, useState } from 'react';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import PlayerChips from '../src/components/PlayerChips';
+import { sevenSecondPalette } from '../src/games/seven-second-tension/palette';
+import { DEFAULT_ROUNDS, MAX_PLAYERS, MAX_ROUNDS, MIN_PLAYERS, MIN_ROUNDS } from '../src/games/seven-second-tension/SevenSecondUtils';
+import { PlayerSystem } from '../src/systems/PlayerSystem';
+import { theme } from '../src/systems/ThemeSystem';
+import { Player } from '../src/types';
+
+function readParam(value: string | string[] | undefined): string {
+  return Array.isArray(value) ? value[0] ?? '' : value ?? '';
+}
+
+export default function SevenSecondSetupScreen() {
+  const router = useRouter();
+  const params = useLocalSearchParams<{ rounds?: string }>();
+  const initialRounds = useMemo(() => {
+    const rounds = Number(readParam(params.rounds));
+    return Number.isInteger(rounds) && rounds >= MIN_ROUNDS && rounds <= MAX_ROUNDS ? rounds : DEFAULT_ROUNDS;
+  }, [params.rounds]);
+  const [players, setPlayers] = useState<Player[]>([]);
+  const [playerName, setPlayerName] = useState('');
+  const [rounds, setRounds] = useState(initialRounds);
+
+  const addPlayer = () => {
+    const name = playerName.trim();
+    if (!name) {
+      Alert.alert('Name needed', 'Enter a player name.');
+      return;
+    }
+    if (players.length >= MAX_PLAYERS) {
+      Alert.alert('Room is full', `This game holds ${MAX_PLAYERS} players.`);
+      return;
+    }
+    if (players.some(player => player.name.toLowerCase() === name.toLowerCase())) {
+      Alert.alert('Duplicate name', 'Each player needs a unique name.');
+      return;
+    }
+    setPlayers(current => [...current, PlayerSystem.createPlayer(name)]);
+    setPlayerName('');
+  };
+
+  const start = () => {
+    if (players.length < MIN_PLAYERS) {
+      Alert.alert('More players', `Add at least ${MIN_PLAYERS} players so someone can vote.`);
+      return;
+    }
+    router.push({
+      pathname: '/seven-second-tension',
+      params: {
+        players: JSON.stringify(players.map(player => ({ id: player.id, name: player.name }))),
+        rounds: String(rounds)
+      }
+    } as never);
+  };
+
+  return (
+    <LinearGradient colors={[sevenSecondPalette.dark, sevenSecondPalette.deep]} style={styles.fill}>
+      <SafeAreaView style={styles.fill}>
+        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          <Pressable onPress={() => router.back()}><Text style={styles.back}>Back</Text></Pressable>
+          <Text style={styles.title}>Player setup</Text>
+          <Text style={styles.subtitle}>Two play the challenge. Everyone else votes.</Text>
+          <View style={styles.card}>
+            <Text style={styles.section}>Players</Text>
+            <View style={styles.inputRow}>
+              <TextInput value={playerName} onChangeText={setPlayerName} placeholder="Player name" placeholderTextColor="rgba(255,255,255,0.45)" style={styles.input} onSubmitEditing={addPlayer} returnKeyType="done" />
+              <Pressable style={styles.add} onPress={addPlayer}><Text style={styles.addText}>Add</Text></Pressable>
+            </View>
+            {players.length === 0 ? <Text style={styles.empty}>Add at least {MIN_PLAYERS} players.</Text> : <PlayerChips players={players} onRemove={id => setPlayers(current => current.filter(player => player.id !== id))} />}
+          </View>
+          <View style={styles.card}>
+            <View style={styles.stepper}>
+              <Text style={styles.section}>Rounds</Text>
+              <View style={styles.stepControls}>
+                <Pressable style={styles.step} onPress={() => setRounds(value => Math.max(MIN_ROUNDS, value - 1))}><Text style={styles.stepText}>-</Text></Pressable>
+                <Text style={styles.roundCount}>{rounds}</Text>
+                <Pressable style={styles.step} onPress={() => setRounds(value => Math.min(MAX_ROUNDS, value + 1))}><Text style={styles.stepText}>+</Text></Pressable>
+              </View>
+            </View>
+          </View>
+        </ScrollView>
+        <View style={styles.footer}>
+          <Pressable style={[styles.start, players.length < MIN_PLAYERS && styles.startOff]} onPress={start}>
+            <Text style={styles.startText}>Start Game</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    </LinearGradient>
+  );
+}
+
+const styles = StyleSheet.create({
+  fill: { flex: 1 }, content: { padding: theme.spacing.lg, paddingBottom: theme.spacing.xl },
+  back: { color: '#FFF', fontWeight: '700', marginBottom: theme.spacing.md },
+  title: { ...theme.typography.h1, color: '#FFF' },
+  subtitle: { color: 'rgba(255,255,255,0.86)', marginBottom: theme.spacing.lg },
+  card: { backgroundColor: 'rgba(0,0,0,0.28)', borderRadius: theme.borderRadius.lg, padding: theme.spacing.lg, marginBottom: theme.spacing.md },
+  section: { color: '#FFF', fontWeight: '800', fontSize: 18, marginBottom: theme.spacing.sm },
+  inputRow: { flexDirection: 'row', gap: theme.spacing.sm, marginBottom: theme.spacing.md },
+  input: { flex: 1, color: '#FFF', backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: theme.borderRadius.md, paddingHorizontal: theme.spacing.md, paddingVertical: theme.spacing.sm },
+  add: { backgroundColor: '#FFF', borderRadius: theme.borderRadius.md, paddingHorizontal: theme.spacing.md, justifyContent: 'center' },
+  addText: { color: sevenSecondPalette.ink, fontWeight: '800' },
+  empty: { color: 'rgba(255,255,255,0.7)' },
+  stepper: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  stepControls: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.md },
+  step: { width: 40, height: 40, borderRadius: 20, backgroundColor: '#FFF', alignItems: 'center', justifyContent: 'center' },
+  stepText: { color: sevenSecondPalette.ink, fontSize: 22, fontWeight: '800' },
+  roundCount: { color: '#FFF', fontSize: 22, fontWeight: '800', minWidth: 24, textAlign: 'center' },
+  footer: { padding: theme.spacing.lg },
+  start: { backgroundColor: '#FFF', borderRadius: theme.borderRadius.md, paddingVertical: theme.spacing.md, alignItems: 'center' },
+  startOff: { opacity: 0.55 },
+  startText: { color: sevenSecondPalette.ink, fontWeight: '800', fontSize: 16 }
+});

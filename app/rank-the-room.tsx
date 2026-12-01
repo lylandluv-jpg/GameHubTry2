@@ -1,0 +1,1 @@
+export { default } from '../src/games/rank-the-room/RankTheRoomScreen';
