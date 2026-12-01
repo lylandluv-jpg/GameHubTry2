@@ -153,10 +153,24 @@ export const gameColors = {
   blabble: '#9D36F6',
   thumbs_up_thumbs_down: '#9D36F6',
   impostor: '#FF5722',
+  werewolf: '#7C3AED',
   word_wizards: '#F5A623',
   matching_tiles: '#A020F0',
   uncensored_couples: '#9D36F6',
-  anonymous_roast_battle: '#9D36F6'
+  anonymous_roast_battle: '#9D36F6',
+  hot_takes: '#FF4D2E',
+  ride_the_bus: '#CA8A04',
+  chain_reaction: '#6D28D9',
+  know_me: '#0F766E',
+  first_to_five: '#F97316',
+  most_likely_to_drink: '#9F1239',
+  just_one: '#5B4BFF',
+  finish_the_story: '#C4842A',
+  twenty_questions: '#14B8A6',
+  punchlines: '#FF2E88',
+  red_flag: '#E11D48',
+  caption_this: '#0284C7',
+  love_language_showdown: '#DB2777'
 };
 
 // Mode-specific accent colors

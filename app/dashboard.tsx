@@ -46,7 +46,21 @@ const gameCardMeta: Record<string, { shortDescription: string; badge?: 'New!' | 
   matching_tiles: { shortDescription: 'Flip two tiles, unlock a consensual challenge, and chase the most pairs.', badge: 'New!' },
   rapid_fire_challenge: { shortDescription: 'Name 3 things in 5 seconds. The group decides if you made it.', badge: 'New!' },
   uncensored_couples: { shortDescription: 'Pass-and-play couple quiz. Predict each other and reveal your match.', badge: 'New!' },
-  anonymous_roast_battle: { shortDescription: 'Secret roasts, anonymous reveals, and a vote for the sharpest line.', badge: 'New!' }
+  anonymous_roast_battle: { shortDescription: 'Secret roasts, anonymous reveals, and a vote for the sharpest line.', badge: 'New!' },
+  hot_takes: { shortDescription: 'A spicy opinion drops. Pick a side. The minority defends it.', badge: 'New!' },
+  werewolf: { shortDescription: 'Night and day on one phone. Secret roles, a hunt, then a village vote.', badge: 'New!' },
+  most_likely_to_drink: { shortDescription: 'A situation appears. The room points, and that player drinks.', badge: 'New!' },
+  chain_reaction: { shortDescription: 'A word is shown. Say a related word in three seconds. A repeat or a stall loses.', badge: 'New!' },
+  ride_the_bus: { shortDescription: 'A short card run: red or black, higher or lower, inside or outside, then the suit.', badge: 'New!' },
+  first_to_five: { shortDescription: 'A topic appears. The first player to name five scores.', badge: 'New!' },
+  know_me: { shortDescription: 'Friends or a whole group predict one player’s answers.', badge: 'New!' },
+  just_one: { shortDescription: 'One-word clues. Duplicates vanish. The guesser sees only what is left.', badge: 'New!' },
+  finish_the_story: { shortDescription: 'Add one sentence each. At the end, the app reads the whole story.', badge: 'New!' },
+  twenty_questions: { shortDescription: 'One secret, yes-or-no questions, and a shared timer.', badge: 'New!' },
+  punchlines: { shortDescription: 'Everyone writes a funny answer. Names come off, then the room votes.', badge: 'New!' },
+  red_flag: { shortDescription: 'Two dates, a secret dealbreaker each, then the room picks one.', badge: 'New!' },
+  caption_this: { shortDescription: 'Caption an emoji scene or a real photo. The room votes for the best one.', badge: 'New!' },
+  love_language_showdown: { shortDescription: 'Short scenarios. Both partners pick what they would want, then you compare.', badge: 'New!' }
 };
 
 function getGameDescription(game: GameSpec): string {
@@ -58,6 +72,348 @@ function getGameBadge(game: GameSpec): 'New!' | 'Updated!' | undefined {
 
 // Game specifications
 const games: GameSpec[] = [
+  {
+    id: 'chain_reaction',
+    name: 'Chain Reaction',
+    category: 'Party',
+    modes: [
+      { id: 'original', name: 'Original', accentColor: '#6D28D9' }
+    ],
+    rules: [
+      'A starter word hits the screen. Ocean, thunder, school.',
+      'Players go in order. The named player has three seconds to say a word that connects.',
+      'Lock it in before the clock hits zero. The phone stays in the middle of the room.',
+      'A word already in the chain is a repeat. Letting the clock run out is a stall.',
+      'The first repeat or stall loses the round. Everyone else scores a point.',
+      'The highest score after the last starter word wins.'
+    ],
+    setupConstraints: {
+      minPlayers: 2,
+      maxPlayers: 10,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 6 }
+  },
+  {
+    id: 'ride_the_bus',
+    name: 'Ride the Bus',
+    category: 'Party',
+    modes: [
+      { id: 'original', name: 'Original', accentColor: '#CA8A04' }
+    ],
+    rules: [
+      'Four cards, one call each. A card stays face down until you call it.',
+      'First card: red or black.',
+      'Second card: higher or lower than the first. Ace is high. The same rank is a redraw.',
+      'Third card: inside or outside the first two. Landing on either edge is a redraw.',
+      'Fourth card: name the suit. Finish all four and you rode the bus. A miss ends the ride.'
+    ],
+    setupConstraints: {
+      minPlayers: 1,
+      maxPlayers: 8,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 1 }
+  },
+  {
+    id: 'most_likely_to_drink',
+    name: 'Most Likely to Drink',
+    category: 'Party',
+    modes: [
+      { id: 'original', name: 'Original', accentColor: '#9F1239' }
+    ],
+    rules: [
+      'A situation appears. Most likely to start a toast. Most likely to lose the group.',
+      'Count to three and point. Everyone points at one player.',
+      'Tap the player the room landed on.',
+      'That player takes the penalty on the card: a sip, or two. Anyone can pass.',
+      'There is no score. The next situation is a new point.'
+    ],
+    setupConstraints: {
+      minPlayers: 3,
+      maxPlayers: 10,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 8 }
+  },
+  {
+    id: 'first_to_five',
+    name: 'First to Five',
+    category: 'Party',
+    modes: [
+      { id: 'original', name: 'Original', accentColor: '#F97316' }
+    ],
+    rules: [
+      'A topic appears for the whole room. Songs from the 90s, pizza toppings, and so on.',
+      'Say the answers out loud. The first player to name five taps their name.',
+      'The room checks the list. Five real answers score one point.',
+      'A miss locks that player out of the round so someone else can finish.',
+      'The highest score after the last topic wins.'
+    ],
+    setupConstraints: {
+      minPlayers: 2,
+      maxPlayers: 10,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 6 }
+  },
+  {
+    id: 'know_me',
+    name: 'How Well Do You Know Me?',
+    category: 'Party',
+    modes: [
+      { id: 'original', name: 'Original', accentColor: '#0F766E' }
+    ],
+    rules: [
+      'One player is the subject. Friends, a partner, or the whole group predict how they would answer.',
+      'Pass the phone. Each predictor locks a choice. Other guesses stay hidden.',
+      'Then the subject locks the real answer while everyone else looks away.',
+      'A matching guess scores one point for that predictor.',
+      'The subject rotates each round. The highest score knows the room best.'
+    ],
+    setupConstraints: {
+      minPlayers: 2,
+      maxPlayers: 10,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 5 }
+  },
+  {
+    id: 'love_language_showdown',
+    name: 'Love Language Showdown',
+    category: 'Party',
+    modes: [
+      { id: 'original', name: 'Original', accentColor: '#DB2777' }
+    ],
+    rules: [
+      'A short scenario offers five ways to feel cared for',
+      'Each partner privately picks what they would want',
+      'The phone reveals both choices side by side',
+      'Talk about the match or the difference',
+      'At the end, see which love language each of you reached for'
+    ],
+    setupConstraints: {
+      minPlayers: 2,
+      maxPlayers: 2,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 6 }
+  },
+  {
+    id: 'just_one',
+    name: 'Just One',
+    category: 'Party',
+    modes: [
+      { id: 'original', name: 'Original', accentColor: '#5B4BFF' }
+    ],
+    rules: [
+      'One player is the guesser and looks away. Everyone else sees the secret word.',
+      'Pass the phone. Each other player writes exactly one word as a clue.',
+      'Matching clues are wiped, and so is any clue that gives away the secret word.',
+      'The guesser sees only the clues that survived, with no names attached.',
+      'One correct guess scores a point for the table. The guesser rotates each round.'
+    ],
+    setupConstraints: {
+      minPlayers: 3,
+      maxPlayers: 8,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 5 }
+  },
+  {
+    id: 'finish_the_story',
+    name: 'Finish the Story',
+    category: 'Party',
+    modes: [
+      { id: 'original', name: 'Original', accentColor: '#C4842A' }
+    ],
+    rules: [
+      'The app opens with one sentence. Read it out loud.',
+      'Pass the phone. Each player adds exactly one sentence.',
+      'The next writer can see the story so far.',
+      'Keep going until every player has written once for each lap.',
+      'At the end, the full story stays on screen and the app reads it aloud.'
+    ],
+    setupConstraints: {
+      minPlayers: 2,
+      maxPlayers: 10,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 1 }
+  },
+  {
+    id: 'red_flag',
+    name: 'Red Flag',
+    category: 'Party',
+    modes: [
+      { id: 'party', name: 'Party', accentColor: '#E11D48' }
+    ],
+    rules: [
+      'Two date ideas appear',
+      'Each player secretly adds one dealbreaker to one date',
+      'Dealbreakers are shown with no names',
+      'The room picks the date they would still take',
+      'Players whose dealbreaker is on that date score'
+    ],
+    setupConstraints: {
+      minPlayers: 3,
+      maxPlayers: 8,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 5 }
+  },
+  {
+    id: 'caption_this',
+    name: 'Caption This',
+    category: 'Party',
+    modes: [
+      { id: 'emoji', name: 'Emoji scene', accentColor: '#0284C7' },
+      { id: 'photo', name: 'Real photo', accentColor: '#F8D477' }
+    ],
+    rules: [
+      'Show an emoji scene, or hold up a real photo',
+      'Each player writes one caption in private',
+      'Captions are shuffled and read with no names',
+      'Everyone votes for the best caption and cannot vote for their own',
+      'Authors are revealed after the vote. Every vote is a point'
+    ],
+    setupConstraints: {
+      minPlayers: 3,
+      maxPlayers: 8,
+      requiresModeSelection: true,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 5 }
+  },
+  {
+    id: 'punchlines',
+    name: 'Punchlines',
+    category: 'Party',
+    modes: [
+      { id: 'party', name: 'Party', accentColor: '#F5C518' }
+    ],
+    rules: [
+      'Everyone writes a funny answer to the same prompt',
+      'Answers are shuffled and read with no names',
+      'Each player votes for a favorite and cannot vote for their own',
+      'Authors are revealed only after every vote is locked',
+      'Every vote is a point'
+    ],
+    setupConstraints: {
+      minPlayers: 3,
+      maxPlayers: 8,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 5 }
+  },
+  {
+    id: 'twenty_questions',
+    name: '20 Questions',
+    category: 'Party',
+    modes: [
+      { id: 'people', name: 'People', accentColor: '#FDE68A' },
+      { id: 'places', name: 'Places', accentColor: '#14B8A6' },
+      { id: 'things', name: 'Things', accentColor: '#2EE6A6' }
+    ],
+    rules: [
+      'One player picks a secret from three cards',
+      'Everyone else asks yes-or-no questions out loud',
+      'Each answer uses one of the 20',
+      'A shared timer runs for the whole round',
+      'Guessers score if they name it. The keeper scores if they are stumped'
+    ],
+    setupConstraints: {
+      minPlayers: 2,
+      maxPlayers: 12,
+      requiresModeSelection: true,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 4 }
+  },
+  {
+    id: 'werewolf',
+    name: 'Werewolf',
+    category: 'Party',
+    modes: [
+      { id: 'original', name: 'Original', accentColor: '#7C3AED' }
+    ],
+    rules: [
+      'Pass the phone. Each player privately sees one role: Villager, Werewolf, Seer, or Doctor.',
+      'Night — the pack chooses someone to eliminate. The Seer checks one player. The Doctor protects one player.',
+      'Day — the phone announces who was lost. The living players talk, then vote in secret.',
+      'The most votes is eliminated and their role is revealed. A tie removes nobody.',
+      'The village wins when every werewolf is out. Werewolves win when they equal or outnumber the living village.'
+    ],
+    setupConstraints: {
+      minPlayers: 4,
+      maxPlayers: 12,
+      requiresModeSelection: false,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'manual' }
+  },
+  {
+    id: 'hot_takes',
+    name: 'Hot Takes',
+    category: 'Party',
+    modes: [
+      { id: 'mild', name: 'Mild', accentColor: '#FFD166' },
+      { id: 'spicy', name: 'Spicy', accentColor: '#FF4D2E' },
+      { id: 'uncensored', name: 'Uncensored', accentColor: '#9D2348', warning: 'Adults only' }
+    ],
+    rules: [
+      'Read the hot take out loud',
+      'Each player secretly agrees or disagrees',
+      'The minority has to defend their side',
+      'The majority votes on whether the defense landed',
+      'A convinced room scores a point for every minority player'
+    ],
+    setupConstraints: {
+      minPlayers: 3,
+      maxPlayers: 12,
+      requiresModeSelection: true,
+      rewardOptional: false
+    },
+    stateMachine: {},
+    contentProvider: {},
+    endCondition: { type: 'rounds', target: 5 }
+  },
   {
     id: 'anonymous_roast_battle',
     name: 'Anonymous Roast Battle',
@@ -1143,7 +1499,35 @@ export default function DashboardScreen() {
   });
 
   const handleGamePress = (gameId: GameId) => {
-    if (gameId === 'anonymous_roast_battle') {
+    if (gameId === 'chain_reaction') {
+      router.push('/chain-reaction-rules' as any);
+    } else if (gameId === 'ride_the_bus') {
+      router.push('/ride-the-bus-rules' as any);
+    } else if (gameId === 'most_likely_to_drink') {
+      router.push('/most-likely-to-drink-rules' as any);
+    } else if (gameId === 'first_to_five') {
+      router.push('/first-to-five-rules' as any);
+    } else if (gameId === 'know_me') {
+      router.push('/know-me-rules' as any);
+    } else if (gameId === 'love_language_showdown') {
+      router.push('/love-language-showdown-rules' as any);
+    } else if (gameId === 'caption_this') {
+      router.push('/caption-this-rules' as any);
+    } else if (gameId === 'red_flag') {
+      router.push('/red-flag-rules' as any);
+    } else if (gameId === 'punchlines') {
+      router.push('/punchlines-rules' as any);
+    } else if (gameId === 'twenty_questions') {
+      router.push('/twenty-questions-rules' as any);
+    } else if (gameId === 'just_one') {
+      router.push('/just-one-rules' as any);
+    } else if (gameId === 'finish_the_story') {
+      router.push('/finish-the-story-rules' as any);
+    } else if (gameId === 'werewolf') {
+      router.push('/werewolf-rules' as any);
+    } else if (gameId === 'hot_takes') {
+      router.push('/hot-takes-rules' as any);
+    } else if (gameId === 'anonymous_roast_battle') {
       router.push('/anonymous-roast-battle-rules' as any);
     } else if (gameId === 'uncensored_couples') {
       router.push('/uncensored-couples-rules' as any);
