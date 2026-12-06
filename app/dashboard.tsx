@@ -11,7 +11,7 @@ import {
   TextInput,
   Modal,
   ActivityIndicator,
-  useWindowDimensions
+  Image
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated from 'react-native-reanimated';
@@ -24,53 +24,70 @@ import { Multiplayer } from '../src/multiplayer';
 import { useLanguage } from '../src/systems/LanguageContext';
 import { useUserProfile } from '../src/systems/UserProfileContext';
 import { useFavorites } from '../src/systems/FavoritesContext';
+import { gameCardImages } from '../src/systems/gameCardImages';
 
-// Short descriptions and optional badges for dashboard game cards
+// Short descriptions and optional badges for dashboard game cards.
+// Copy comes from pdf/GameHub1.pdf where that game has a write-up.
 const gameCardMeta: Record<string, { shortDescription: string; badge?: 'New!' | 'Updated!' }> = {
-  truth_or_dare: { shortDescription: 'Choose truth or dare and complete the challenge.', badge: 'New!' },
-  never_have_i_ever: { shortDescription: 'Reveal your secrets—if you\'ve done it, take a drink!' },
-  would_you_rather: { shortDescription: 'Pick between two options. Minority drinks!' },
-  fuck_marry_kill: { shortDescription: 'Decide: one night, forever, or eliminate. Swipe to the next round.' },
-  fun_trivia: { shortDescription: 'Fun, head-to-head trivia with fun questions—no boring stuff!' },
-  kings_cup: { shortDescription: 'The ultimate party game of rules, chaos, and drinks!' },
-  through_the_green_glass_door: { shortDescription: 'Guess the pattern to pass through the Green Glass Door.', badge: 'Updated!' },
-  trivia: { shortDescription: 'Answer questions within the time limit. Test your knowledge!' },
-  spin_the_wheel: { shortDescription: 'Spin to randomly select a game type—Truth, Dare, and more.' },
-  charades: { shortDescription: 'Act it out! Teams guess the word from your mime.' },
-  most_likely_to: { shortDescription: 'Who is most likely to...? Vote and debate!' },
-  do_or_drink: { shortDescription: 'Complete the dare or take the shot. You have 60 seconds.' },
-  paranoia: { shortDescription: 'Secret questions, chosen targets. Drink to reveal or stay safe.' },
-  spin_the_bottle: { shortDescription: 'Spin to select performer and receiver. Complete the challenge!' },
-  guess_the_emoji: { shortDescription: 'Guess the phrase from the emoji combination.' },
-  blabble: { shortDescription: 'Unscramble the phrase and yell it out first to score.' },
-  thumbs_up_thumbs_down: { shortDescription: 'Match the majority—thumbs up or down. Predict the group!' },
-  impostor: { shortDescription: 'A social deduction game where everyone knows the secret word except the impostors.' },
-  word_wizards: { shortDescription: 'A team guessing game with creative expression modes — explain, act, draw, hum and more!', badge: 'New!' },
-  matching_tiles: { shortDescription: 'Flip two tiles, unlock a consensual challenge, and chase the most pairs.', badge: 'New!' },
-  rapid_fire_challenge: { shortDescription: 'Name 3 things in 5 seconds. The group decides if you made it.', badge: 'New!' },
-  uncensored_couples: { shortDescription: 'Pass-and-play couple quiz. Predict each other and reveal your match.', badge: 'New!' },
-  anonymous_roast_battle: { shortDescription: 'Secret roasts, anonymous reveals, and a vote for the sharpest line.', badge: 'New!' },
-  hot_takes: { shortDescription: 'A spicy opinion drops. Pick a side. The minority defends it.', badge: 'New!' },
-  werewolf: { shortDescription: 'Night and day on one phone. Secret roles, a hunt, then a village vote.', badge: 'New!' },
-  most_likely_to_drink: { shortDescription: 'A situation appears. The room points, and that player drinks.', badge: 'New!' },
-  seven_second_tension: { shortDescription: 'Two players, seven seconds, one tiny challenge. The room votes pass or fail.', badge: 'New!' },
-  secret_pick: { shortDescription: 'Everyone secretly taps one name. Only mutual picks get the spotlight.', badge: 'New!' },
-  spicy_scattergories: { shortDescription: 'A letter and a spicy category. Unique answers score. Duplicates drink.', badge: 'New!' },
-  rank_the_room: { shortDescription: 'Secretly rank the room. The app shows who agrees and where it splits.', badge: 'New!' },
-  flirt_or_fault: { shortDescription: 'Deliver a bold line to someone you pick, or take the sip.', badge: 'New!' },
-  confessional_count: { shortDescription: 'Spicy yes or no. Private taps. The room only sees the count.', badge: 'New!' },
-  two_truths_after_dark: { shortDescription: 'Two truths, one lie. Wrong guesses drink; catch the lie and the storyteller drinks.', badge: 'New!' },
-  chain_reaction: { shortDescription: 'A word is shown. Say a related word in three seconds. A repeat or a stall loses.', badge: 'New!' },
-  ride_the_bus: { shortDescription: 'A short card run: red or black, higher or lower, inside or outside, then the suit.', badge: 'New!' },
-  first_to_five: { shortDescription: 'A topic appears. The first player to name five scores.', badge: 'New!' },
-  know_me: { shortDescription: 'Friends or a whole group predict one player’s answers.', badge: 'New!' },
-  just_one: { shortDescription: 'One-word clues. Duplicates vanish. The guesser sees only what is left.', badge: 'New!' },
-  finish_the_story: { shortDescription: 'Add one sentence each. At the end, the app reads the whole story.', badge: 'New!' },
-  twenty_questions: { shortDescription: 'One secret, yes-or-no questions, and a shared timer.', badge: 'New!' },
-  punchlines: { shortDescription: 'Everyone writes a funny answer. Names come off, then the room votes.', badge: 'New!' },
-  red_flag: { shortDescription: 'Two dates, a secret dealbreaker each, then the room picks one.', badge: 'New!' },
-  caption_this: { shortDescription: 'Caption an emoji scene or a real photo. The room votes for the best one.', badge: 'New!' },
-  love_language_showdown: { shortDescription: 'Short scenarios. Both partners pick what they would want, then you compare.', badge: 'New!' }
+  truth_or_dare: { shortDescription: 'Ruin your reputation with a secret, or ruin your dignity in front of everyone.', badge: 'New!' },
+  never_have_i_ever: { shortDescription: 'Confess your worst decisions one sip at a time, then judge everyone else\'s.' },
+  would_you_rather: { shortDescription: 'Pick between two terrible choices and immediately question your friends\' sanity.' },
+  fuck_marry_kill: { shortDescription: 'One night, forever, or eliminate. Science has never been less scientific.' },
+  fun_trivia: { shortDescription: 'Head-to-head questions that refuse to be educational on purpose.' },
+  kings_cup: { shortDescription: 'A deck of cards invents the rules, and the last King inherits a cup of regrets.' },
+  through_the_green_glass_door: { shortDescription: 'Something can come through the door. You may not. The rule is rude and invisible.', badge: 'Updated!' },
+  trivia: { shortDescription: 'Sixty seconds, three lives, ten questions, and a scoreboard with no mercy.' },
+  spin_the_wheel: { shortDescription: 'Spin once and the night becomes Truth, Dare, or whatever chaos the wheel felt like.' },
+  charades: { shortDescription: 'Your body becomes a movie trailer. Your team becomes deeply disappointed.' },
+  most_likely_to: { shortDescription: 'Democracy, but the only thing on the ballot is your friend\'s worst future.' },
+  do_or_drink: { shortDescription: 'Sixty seconds to do the thing, or admit defeat with a sip and a shrug.' },
+  paranoia: { shortDescription: 'A secret question, a secret target, and the option to drink if you would rather not know.' },
+  spin_the_bottle: { shortDescription: 'The bottle picks a performer and a receiver. Chemistry is optional. Eye contact is not.' },
+  guess_the_emoji: { shortDescription: 'A pile of emojis is pretending to be a movie, a song, or a cry for help.' },
+  blabble: { shortDescription: 'Unscramble the phrase and yell the real one before your friends invent a worse one.' },
+  thumbs_up_thumbs_down: { shortDescription: 'It is not what you like. It is whether you can read the room before the room reads you.' },
+  impostor: { shortDescription: 'Everyone knows the secret word except the liar, who is sweating in lowercase.' },
+  word_wizards: { shortDescription: 'Explain it, act it, draw it, hum it. Sixty seconds to look like a genius or a mime in distress.', badge: 'New!' },
+  matching_tiles: { shortDescription: 'Flip two tiles, unlock a challenge, and pretend this was a strategy game.', badge: 'New!' },
+  rapid_fire_challenge: { shortDescription: 'Name three things in five seconds. The group decides if you made it or if you just panicked in alphabetical order.', badge: 'New!' },
+  uncensored_couples: { shortDescription: 'Predict your partner, then find out you have been dating a stranger with good lighting.', badge: 'New!' },
+  anonymous_roast_battle: { shortDescription: 'Secret insults, names off, then a vote for the sharpest little crime.', badge: 'New!' },
+  hot_takes: { shortDescription: 'Drop an unhinged opinion and watch the room split into rival cults.', badge: 'New!' },
+  werewolf: { shortDescription: 'Secret roles, a night phase, and a village vote that ruins at least one friendship temporarily.', badge: 'New!' },
+  most_likely_to_drink: { shortDescription: 'A situation appears. The room points. That person meets their beverage.', badge: 'New!' },
+  seven_second_tension: { shortDescription: 'Seven seconds of eye contact, a whisper, or a straight face. The room is the judge, and it is not merciful.', badge: 'New!' },
+  secret_pick: { shortDescription: 'Everyone secretly taps a name. Mutual picks get the spotlight. Everyone else gets plausible deniability.', badge: 'New!' },
+  spicy_scattergories: { shortDescription: 'A letter and a category you should not say at dinner. Unique answers score. Twins drink.', badge: 'New!' },
+  rank_the_room: { shortDescription: 'Secretly sort your friends from "best flirt" to "please stop texting." Then the app leaks the verdict.', badge: 'New!' },
+  flirt_or_fault: { shortDescription: 'Deliver the bold line out loud, or take the sip and keep your dignity in a drawer.', badge: 'New!' },
+  confessional_count: { shortDescription: 'A spicy yes or no, private taps, and the room only learns the number. The names stay dangerous.', badge: 'New!' },
+  two_truths_after_dark: { shortDescription: 'Two real dating disasters and one fake. Guess wrong and you drink. Guess right and the storyteller drinks anyway.', badge: 'New!' },
+  chain_reaction: { shortDescription: 'Hear a word, say a related one in three seconds. Repeat it and the chain files for divorce.', badge: 'New!' },
+  ride_the_bus: { shortDescription: 'Red or black, higher or lower, inside or outside, then the suit. A short card ride with a long tab.', badge: 'New!' },
+  first_to_five: { shortDescription: 'A topic hits. First person to blurt five real answers wins. Thinking is a trap.', badge: 'New!' },
+  know_me: { shortDescription: 'Friends or partners predict your answers and discover the résumé was incomplete.', badge: 'New!' },
+  just_one: { shortDescription: 'One-word clues. If two of you think alike, both clues vanish and the guesser is abandoned.', badge: 'New!' },
+  finish_the_story: { shortDescription: 'One sentence each. At the end the app reads back a story nobody meant to write.', badge: 'New!' },
+  twenty_questions: { shortDescription: 'Yes or no, a shared timer, and the slow realization you asked about the wrong celebrity.', badge: 'New!' },
+  punchlines: { shortDescription: 'Everyone writes a joke. Names come off. Then you vote for a stranger who is definitely your friend.', badge: 'New!' },
+  red_flag: { shortDescription: 'Two dates, one hidden dealbreaker each, and a room full of people who think they would have left sooner.', badge: 'New!' },
+  caption_this: { shortDescription: 'An emoji scene or a photo needs a caption. The room votes for the least responsible one.', badge: 'New!' },
+  love_language_showdown: { shortDescription: 'Short scenarios. You both pick what you would want, then compare notes and vibes.', badge: 'New!' },
+  what_if: { shortDescription: 'A hypothetical shows up and everyone discovers they would survive the apocalypse differently.' },
+  this_or_that: { shortDescription: 'Two options. Zero nuance. Instant personality test you did not consent to.' },
+  sticky_situation: { shortDescription: 'A nightmare scenario drops, and the prize goes to whoever talks their way out of it.' },
+  pig: { shortDescription: 'Roll the die, get greedy, and learn why pigs do not run casinos.' },
+  dice_of_love: { shortDescription: 'Roll an action and a body part. Consent is the only rule the dice respect.' },
+  kiss_game: { shortDescription: 'The wheel picks a kissing game. Boundaries stay. Awkwardness does not.' },
+  the_password_is: { shortDescription: 'One word to get your teammate there before the other team steals it.' },
+  challenge_champion: { shortDescription: 'One judge, one ridiculous task, and a point for whoever commits the hardest.' },
+  read_my_lips: { shortDescription: 'Mouth the sentence in silence. Everyone else guesses a completely different sentence.' },
+  true_false_trivia: { shortDescription: 'A statement shows up. You guess if reality is joking.' },
+  rapid_fire: { shortDescription: 'Read it out loud. First correct shout gets the point. Volume counts as strategy.' },
+  florida_man: { shortDescription: 'Did a Florida Man actually do that, or did the internet get ambitious?' },
+  info_vs_infox: { shortDescription: 'True info or confident nonsense. You have fifteen seconds to pick a side.' },
+  startup_or_scam: { shortDescription: 'A business idea appears. Decide if it raised funding or should raise alarms.' },
+  mainstream_or_adult_film: { shortDescription: 'Is that a real movie title or a parody that should not be said near parents?' }
 };
 
 function getGameDescription(game: GameSpec): string {
@@ -280,16 +297,23 @@ function matchesPlayers(game: GameSpec, filter: PlayerFilter): boolean {
   return game.setupConstraints.minPlayers <= Number(filter);
 }
 
-function tileColor(hex: string): string {
+function cardBackground(hex: string): string {
   const raw = hex.replace('#', '');
   const full = raw.length === 3 ? raw.split('').map(char => char + char).join('') : raw;
   const value = Number.parseInt(full, 16);
   if (Number.isNaN(value)) {
-    return '#F0A0D0';
+    return '#14657A';
   }
-  const mix = (channel: number) => Math.round(channel + (255 - channel) * 0.42);
-  const hexByte = (channel: number) => mix(channel).toString(16).padStart(2, '0');
-  return `#${hexByte((value >> 16) & 255)}${hexByte((value >> 8) & 255)}${hexByte(value & 255)}`;
+  let red = (value >> 16) & 255;
+  let green = (value >> 8) & 255;
+  let blue = value & 255;
+  const luminance = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255;
+  const scale = luminance > 0.62 ? 0.42 : luminance > 0.5 ? 0.72 : 1;
+  red = Math.round(red * scale);
+  green = Math.round(green * scale);
+  blue = Math.round(blue * scale);
+  const byte = (channel: number) => channel.toString(16).padStart(2, '0');
+  return `#${byte(red)}${byte(green)}${byte(blue)}`;
 }
 
 // Game specifications
@@ -1856,7 +1880,6 @@ const games: GameSpec[] = [
 
 export default function DashboardScreen() {
   const router = useRouter();
-  const { width } = useWindowDimensions();
   const { t } = useLanguage();
   const { username: profileUsername } = useUserProfile();
   const { isFavorite, toggleFavorite } = useFavorites();
@@ -1906,7 +1929,6 @@ export default function DashboardScreen() {
       });
     }
   }
-  const cardWidth = (width - 20 * 2 - 12) / 2;
   const playerLabel = PLAYER_OPTIONS.find(option => option.id === playerFilter)?.label ?? 'Players';
 
   const handleGamePress = (gameId: GameId) => {
@@ -2076,13 +2098,31 @@ export default function DashboardScreen() {
   const renderTile = (game: GameSpec) => {
     const accent = gameColors[game.id as keyof typeof gameColors] || '#E879F9';
     const favorite = isFavorite(game.id);
+    const image = gameCardImages[game.id];
+    const badge = getGameBadge(game);
+    const badgeNode = (floating: boolean) => badge ? (
+      <View style={[styles.badge, floating && styles.badgeFloating]}>
+        <Ionicons name="sparkles" size={12} color="#14532D" />
+        <Text style={styles.badgeText}>{badge}</Text>
+      </View>
+    ) : null;
     return (
       <Pressable
         key={game.id}
-        style={[styles.tile, { width: cardWidth, backgroundColor: tileColor(accent) }]}
+        style={[styles.tile, { backgroundColor: cardBackground(accent) }]}
         onPress={() => handleGamePress(game.id as GameId)}
       >
-        <Text style={styles.tileTitle} numberOfLines={3}>{game.name}</Text>
+        {image ? (
+          <View style={styles.tileImageWrap}>
+            <Image source={image} style={styles.tileImage} resizeMode="cover" />
+            {badgeNode(true)}
+          </View>
+        ) : null}
+        <View style={styles.tileBody}>
+          {!image ? badgeNode(false) : null}
+          <Text style={styles.tileTitle} numberOfLines={2}>{game.name}</Text>
+          <Text style={styles.tileDescription} numberOfLines={4}>{getGameDescription(game)}</Text>
+        </View>
         <Pressable
           style={styles.heartButton}
           hitSlop={10}
@@ -2091,9 +2131,8 @@ export default function DashboardScreen() {
             toggleFavorite(game.id);
           }}
         >
-          <Ionicons name={favorite ? 'heart' : 'heart-outline'} size={18} color={favorite ? '#9D174D' : '#1A1A1A'} />
+          <Ionicons name={favorite ? 'heart' : 'heart-outline'} size={16} color={favorite ? '#9D174D' : '#1A1A1A'} />
         </Pressable>
-        <Ionicons name="game-controller-outline" size={76} color="rgba(80,0,40,0.16)" style={styles.tileArt} />
       </Pressable>
     );
   };
@@ -2405,6 +2444,9 @@ const styles = StyleSheet.create({
     flex: 1
   },
   scrollContent: {
+    width: '100%',
+    maxWidth: 520,
+    alignSelf: 'center',
     paddingHorizontal: 20,
     paddingBottom: 96
   },
@@ -2431,23 +2473,64 @@ const styles = StyleSheet.create({
     fontWeight: '800'
   },
   grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 12
+    gap: 14
   },
   tile: {
-    minHeight: 168,
+    width: '100%',
+    height: 184,
     borderRadius: 28,
-    padding: 16,
-    paddingRight: 48,
+    flexDirection: 'row',
     overflow: 'hidden'
   },
+  tileImageWrap: {
+    width: '40%',
+    height: '100%'
+  },
+  tileImage: {
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover'
+  },
+  tileBody: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingVertical: 16,
+    paddingLeft: 16,
+    paddingRight: 44,
+    gap: 6
+  },
   tileTitle: {
-    color: '#1A1A1A',
+    color: '#FFFFFF',
     fontSize: 22,
     fontWeight: '800',
-    lineHeight: 26,
-    maxWidth: '78%'
+    lineHeight: 26
+  },
+  tileDescription: {
+    color: 'rgba(255,255,255,0.92)',
+    fontSize: 14,
+    fontWeight: '500',
+    lineHeight: 19
+  },
+  badge: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: '#D9F99D',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 5
+  },
+  badgeFloating: {
+    position: 'absolute',
+    top: 10,
+    left: 10,
+    zIndex: 2
+  },
+  badgeText: {
+    color: '#14532D',
+    fontWeight: '800',
+    fontSize: 12
   },
   heartButton: {
     position: 'absolute',
@@ -2476,11 +2559,6 @@ const styles = StyleSheet.create({
     color: '#1A1A1A',
     fontWeight: '700',
     fontSize: 12
-  },
-  tileArt: {
-    position: 'absolute',
-    right: -6,
-    bottom: -8
   },
   empty: {
     color: '#A1A1AA',
