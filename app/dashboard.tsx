@@ -10,17 +10,20 @@ import {
   Pressable,
   TextInput,
   Modal,
-  ActivityIndicator
+  ActivityIndicator,
+  useWindowDimensions
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated from 'react-native-reanimated';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { RootStackParamList, GameSpec, GameId } from '../src/types';
 import { theme, gameColors } from '../src/systems/ThemeSystem';
-import { useFadeIn, useScaleIn } from '../src/systems/AnimationPresets';
+import { useFadeIn } from '../src/systems/AnimationPresets';
 import { Multiplayer } from '../src/multiplayer';
 import { useLanguage } from '../src/systems/LanguageContext';
 import { useUserProfile } from '../src/systems/UserProfileContext';
+import { useFavorites } from '../src/systems/FavoritesContext';
 
 // Short descriptions and optional badges for dashboard game cards
 const gameCardMeta: Record<string, { shortDescription: string; badge?: 'New!' | 'Updated!' }> = {
@@ -75,6 +78,218 @@ function getGameDescription(game: GameSpec): string {
 }
 function getGameBadge(game: GameSpec): 'New!' | 'Updated!' | undefined {
   return gameCardMeta[game.id]?.badge;
+}
+
+type ShelfId = 'start_here' | 'after_dark' | 'drinking' | 'guess' | 'trivia' | 'couples';
+type PlayerFilter = 'any' | '2' | '4' | '6';
+
+const SHELVES: { id: ShelfId; label: string }[] = [
+  { id: 'start_here', label: 'Start here' },
+  { id: 'after_dark', label: 'After dark' },
+  { id: 'drinking', label: 'Drinking' },
+  { id: 'guess', label: 'Guess and words' },
+  { id: 'trivia', label: 'Trivia' },
+  { id: 'couples', label: 'Couples' }
+];
+
+const gameShelves: Record<string, ShelfId[]> = {
+  truth_or_dare: ['start_here', 'drinking', 'after_dark'],
+  never_have_i_ever: ['start_here', 'drinking'],
+  would_you_rather: ['start_here', 'couples'],
+  kings_cup: ['start_here', 'drinking'],
+  impostor: ['start_here', 'guess'],
+  charades: ['start_here', 'guess'],
+  most_likely_to: ['start_here'],
+  hot_takes: ['start_here', 'after_dark'],
+  what_if: ['start_here'],
+  this_or_that: ['start_here'],
+  thumbs_up_thumbs_down: ['start_here'],
+  sticky_situation: ['start_here'],
+  pig: ['start_here'],
+  seven_second_tension: ['after_dark', 'couples'],
+  secret_pick: ['after_dark', 'couples'],
+  spicy_scattergories: ['after_dark'],
+  rank_the_room: ['after_dark'],
+  flirt_or_fault: ['after_dark', 'couples'],
+  confessional_count: ['after_dark'],
+  two_truths_after_dark: ['after_dark'],
+  uncensored_couples: ['after_dark', 'couples'],
+  matching_tiles: ['after_dark', 'couples'],
+  anonymous_roast_battle: ['after_dark'],
+  fuck_marry_kill: ['after_dark'],
+  red_flag: ['after_dark', 'couples'],
+  rapid_fire_challenge: ['after_dark', 'guess'],
+  dice_of_love: ['after_dark', 'couples'],
+  kiss_game: ['after_dark', 'couples'],
+  spin_the_bottle: ['after_dark', 'drinking', 'couples'],
+  mainstream_or_adult_film: ['after_dark', 'trivia'],
+  paranoia: ['after_dark', 'drinking'],
+  do_or_drink: ['drinking'],
+  truth_or_drink: ['drinking'],
+  ride_the_bus: ['drinking'],
+  most_likely_to_drink: ['drinking'],
+  spin_the_wheel: ['drinking'],
+  word_wizards: ['guess'],
+  just_one: ['guess'],
+  werewolf: ['guess'],
+  blabble: ['guess'],
+  the_password_is: ['guess'],
+  twenty_questions: ['guess'],
+  finish_the_story: ['guess'],
+  read_my_lips: ['guess'],
+  first_to_five: ['guess'],
+  chain_reaction: ['guess'],
+  caption_this: ['guess'],
+  punchlines: ['guess'],
+  guess_the_emoji: ['guess', 'trivia'],
+  challenge_champion: ['guess'],
+  through_the_green_glass_door: ['guess'],
+  trivia: ['trivia'],
+  fun_trivia: ['trivia'],
+  true_false_trivia: ['trivia'],
+  rapid_fire: ['trivia'],
+  florida_man: ['trivia'],
+  info_vs_infox: ['trivia'],
+  startup_or_scam: ['trivia'],
+  love_language_showdown: ['couples'],
+  know_me: ['couples']
+};
+
+type GameGroup = { id: string; title: string; gameIds: string[] };
+
+const SUBCATEGORIES: Record<ShelfId, GameGroup[]> = {
+  start_here: [
+    {
+      id: 'start-picks',
+      title: 'First picks',
+      gameIds: ['truth_or_dare', 'never_have_i_ever', 'would_you_rather', 'kings_cup', 'most_likely_to', 'hot_takes']
+    },
+    {
+      id: 'start-votes',
+      title: 'Quick votes',
+      gameIds: ['what_if', 'this_or_that', 'thumbs_up_thumbs_down', 'sticky_situation']
+    },
+    {
+      id: 'start-act',
+      title: 'Act and bluff',
+      gameIds: ['charades', 'impostor', 'pig']
+    }
+  ],
+  after_dark: [
+    {
+      id: 'dark-private',
+      title: 'Private picks',
+      gameIds: ['secret_pick', 'confessional_count', 'rank_the_room', 'two_truths_after_dark', 'seven_second_tension', 'paranoia']
+    },
+    {
+      id: 'dark-perform',
+      title: 'Perform it',
+      gameIds: ['flirt_or_fault', 'matching_tiles', 'rapid_fire_challenge', 'spicy_scattergories', 'dice_of_love', 'kiss_game']
+    },
+    {
+      id: 'dark-opinions',
+      title: 'Spicy opinions',
+      gameIds: ['hot_takes', 'anonymous_roast_battle', 'fuck_marry_kill', 'red_flag', 'truth_or_dare', 'spin_the_bottle']
+    },
+    {
+      id: 'dark-heat',
+      title: 'Couples heat',
+      gameIds: ['uncensored_couples', 'mainstream_or_adult_film']
+    }
+  ],
+  drinking: [
+    {
+      id: 'drink-cards',
+      title: 'Cards and cups',
+      gameIds: ['kings_cup', 'ride_the_bus', 'spin_the_wheel', 'do_or_drink']
+    },
+    {
+      id: 'drink-truth',
+      title: 'Tell the truth',
+      gameIds: ['truth_or_dare', 'truth_or_drink', 'never_have_i_ever', 'paranoia']
+    },
+    {
+      id: 'drink-point',
+      title: 'Point and spin',
+      gameIds: ['most_likely_to_drink', 'spin_the_bottle']
+    }
+  ],
+  guess: [
+    {
+      id: 'guess-act',
+      title: 'Act it out',
+      gameIds: ['charades', 'word_wizards', 'challenge_champion', 'read_my_lips']
+    },
+    {
+      id: 'guess-clue',
+      title: 'One clue',
+      gameIds: ['just_one', 'the_password_is', 'impostor', 'werewolf', 'twenty_questions', 'through_the_green_glass_door']
+    },
+    {
+      id: 'guess-fast',
+      title: 'Fast lists',
+      gameIds: ['first_to_five', 'chain_reaction', 'rapid_fire_challenge', 'blabble']
+    },
+    {
+      id: 'guess-write',
+      title: 'Write a line',
+      gameIds: ['finish_the_story', 'caption_this', 'punchlines', 'guess_the_emoji']
+    }
+  ],
+  trivia: [
+    {
+      id: 'trivia-quiz',
+      title: 'Quiz night',
+      gameIds: ['trivia', 'fun_trivia', 'true_false_trivia', 'rapid_fire']
+    },
+    {
+      id: 'trivia-fact',
+      title: 'Fact or fiction',
+      gameIds: ['florida_man', 'info_vs_infox', 'startup_or_scam', 'mainstream_or_adult_film', 'guess_the_emoji']
+    }
+  ],
+  couples: [
+    {
+      id: 'couples-know',
+      title: 'Know each other',
+      gameIds: ['know_me', 'love_language_showdown', 'uncensored_couples', 'would_you_rather', 'red_flag', 'secret_pick']
+    },
+    {
+      id: 'couples-flirt',
+      title: 'Flirt',
+      gameIds: ['seven_second_tension', 'flirt_or_fault', 'matching_tiles', 'dice_of_love', 'kiss_game', 'spin_the_bottle']
+    }
+  ]
+};
+
+const PLAYER_OPTIONS: { id: PlayerFilter; label: string }[] = [
+  { id: 'any', label: 'Any size' },
+  { id: '2', label: '2 players' },
+  { id: '4', label: 'Up to 4' },
+  { id: '6', label: 'Up to 6' }
+];
+
+function shelvesFor(gameId: string): ShelfId[] {
+  return gameShelves[gameId] ?? ['start_here'];
+}
+
+function matchesPlayers(game: GameSpec, filter: PlayerFilter): boolean {
+  if (filter === 'any') {
+    return true;
+  }
+  return game.setupConstraints.minPlayers <= Number(filter);
+}
+
+function tileColor(hex: string): string {
+  const raw = hex.replace('#', '');
+  const full = raw.length === 3 ? raw.split('').map(char => char + char).join('') : raw;
+  const value = Number.parseInt(full, 16);
+  if (Number.isNaN(value)) {
+    return '#F0A0D0';
+  }
+  const mix = (channel: number) => Math.round(channel + (255 - channel) * 0.42);
+  const hexByte = (channel: number) => mix(channel).toString(16).padStart(2, '0');
+  return `#${hexByte((value >> 16) & 255)}${hexByte((value >> 8) & 255)}${hexByte(value & 255)}`;
 }
 
 // Game specifications
@@ -1639,39 +1854,60 @@ const games: GameSpec[] = [
 ];
 
 
-const categoryKeys = ['All', 'Party', 'Social', 'Icebreaker'] as const;
-
 export default function DashboardScreen() {
   const router = useRouter();
+  const { width } = useWindowDimensions();
   const { t } = useLanguage();
   const { username: profileUsername } = useUserProfile();
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const [shelf, setShelf] = useState<ShelfId>('start_here');
+  const [starredOnly, setStarredOnly] = useState(false);
+  const [playerFilter, setPlayerFilter] = useState<PlayerFilter>('any');
+  const [playerMenuOpen, setPlayerMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const [showJoinModal, setShowJoinModal] = useState(false);
   const [joinPlayerName, setJoinPlayerName] = useState('');
   const [joinRoomCode, setJoinRoomCode] = useState('');
   const [joinLoading, setJoinLoading] = useState(false);
   const [joinError, setJoinError] = useState<string | null>(null);
   const { animatedStyle: fadeStyle, animate: animateFade } = useFadeIn();
-  const { animatedStyle: scaleStyle, animate: animateScale } = useScaleIn();
-
-  const categoryLabels: Record<string, string> = {
-    All: t('dashboard.categoryAll'),
-    Party: t('dashboard.categoryParty'),
-    Social: t('dashboard.categorySocial'),
-    Icebreaker: t('dashboard.categoryIcebreaker'),
-  };
 
   useEffect(() => {
     animateFade();
-    animateScale();
   }, []);
 
   const filteredGames = games.filter(game => {
-    const matchesCategory = selectedCategory === 'All' || game.category === selectedCategory;
-    const matchesSearch = game.name.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+    const onShelf = shelvesFor(game.id).includes(shelf);
+    const matchesSearch = game.name.toLowerCase().includes(searchQuery.trim().toLowerCase());
+    const matchesStar = !starredOnly || isFavorite(game.id);
+    return onShelf && matchesSearch && matchesStar && matchesPlayers(game, playerFilter);
   });
+  const visibleIds = new Set(filteredGames.map(game => game.id));
+  const groups = SUBCATEGORIES[shelf]
+    .map(group => ({
+      ...group,
+      games: group.gameIds
+        .map(id => filteredGames.find(game => game.id === id))
+        .filter((game): game is GameSpec => Boolean(game))
+    }))
+    .filter(group => group.games.length > 0);
+  const placedIds = new Set(SUBCATEGORIES[shelf].flatMap(group => group.gameIds));
+  const ungrouped = filteredGames.filter(game => visibleIds.has(game.id) && !placedIds.has(game.id));
+  if (ungrouped.length > 0) {
+    for (let index = 0; index < ungrouped.length; index += 6) {
+      const slice = ungrouped.slice(index, index + 6);
+      groups.push({
+        id: `${shelf}-more-${index}`,
+        title: 'More',
+        gameIds: slice.map(game => game.id),
+        games: slice
+      });
+    }
+  }
+  const cardWidth = (width - 20 * 2 - 12) / 2;
+  const playerLabel = PLAYER_OPTIONS.find(option => option.id === playerFilter)?.label ?? 'Players';
 
   const handleGamePress = (gameId: GameId) => {
     if (gameId === 'seven_second_tension') {
@@ -1837,346 +2073,447 @@ export default function DashboardScreen() {
     }
   };
 
+  const renderTile = (game: GameSpec) => {
+    const accent = gameColors[game.id as keyof typeof gameColors] || '#E879F9';
+    const favorite = isFavorite(game.id);
+    return (
+      <Pressable
+        key={game.id}
+        style={[styles.tile, { width: cardWidth, backgroundColor: tileColor(accent) }]}
+        onPress={() => handleGamePress(game.id as GameId)}
+      >
+        <Text style={styles.tileTitle} numberOfLines={3}>{game.name}</Text>
+        <Pressable
+          style={styles.heartButton}
+          hitSlop={10}
+          onPress={(event) => {
+            event.stopPropagation();
+            toggleFavorite(game.id);
+          }}
+        >
+          <Ionicons name={favorite ? 'heart' : 'heart-outline'} size={18} color={favorite ? '#9D174D' : '#1A1A1A'} />
+        </Pressable>
+        <Ionicons name="game-controller-outline" size={76} color="rgba(80,0,40,0.16)" style={styles.tileArt} />
+      </Pressable>
+    );
+  };
+
+  const toggleGroup = (groupId: string) => {
+    setCollapsedGroups(current => ({ ...current, [groupId]: !current[groupId] }));
+  };
+
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <Animated.View style={[styles.headerRow, fadeStyle]}>
+        <Pressable
+          style={styles.settingsIconButton}
+          onPress={() => router.push('/settings' as any)}
+          hitSlop={12}
+        >
+          <Ionicons name="settings-outline" size={24} color="#FFFFFF" />
+        </Pressable>
+        <Pressable
+          onPress={() => {
+            if (profileUsername) setJoinPlayerName(profileUsername);
+            setShowJoinModal(true);
+          }}
+        >
+          <Text style={styles.joinGameButtonText}>{t('dashboard.joinGame')}</Text>
+        </Pressable>
+      </Animated.View>
+
+      <View style={styles.filterRow}>
+        <Pressable
+          style={[styles.filterChip, starredOnly && styles.filterChipOn]}
+          onPress={() => setStarredOnly(value => !value)}
+        >
+          <Ionicons name="star" size={14} color={starredOnly ? '#1A1A1A' : '#F5C518'} />
+          <Text style={[styles.filterChipText, starredOnly && styles.filterChipTextOn]}>Starred</Text>
+        </Pressable>
+        <Pressable
+          style={[styles.filterChip, playerFilter !== 'any' && styles.filterChipOn]}
+          onPress={() => setPlayerMenuOpen(value => !value)}
+        >
+          <Ionicons name="people" size={14} color={playerFilter !== 'any' ? '#1A1A1A' : '#F9A8D4'} />
+          <Text style={[styles.filterChipText, playerFilter !== 'any' && styles.filterChipTextOn]}>
+            {playerFilter === 'any' ? 'Players' : playerLabel}
+          </Text>
+        </Pressable>
+        <View style={styles.filterSpacer} />
+        <Pressable
+          style={[styles.searchButton, searchOpen && styles.searchButtonOn]}
+          onPress={() => {
+            setSearchOpen(value => !value);
+            if (searchOpen) setSearchQuery('');
+          }}
+          hitSlop={8}
+        >
+          <Ionicons name={searchOpen ? 'close' : 'search'} size={20} color="#FFFFFF" />
+        </Pressable>
+      </View>
+
+      {playerMenuOpen && (
+        <View style={styles.playerMenu}>
+          {PLAYER_OPTIONS.map(option => (
+            <Pressable
+              key={option.id}
+              style={[styles.playerOption, playerFilter === option.id && styles.playerOptionOn]}
+              onPress={() => {
+                setPlayerFilter(option.id);
+                setPlayerMenuOpen(false);
+              }}
+            >
+              <Text style={[styles.playerOptionText, playerFilter === option.id && styles.playerOptionTextOn]}>
+                {option.label}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      )}
+
+      {searchOpen && (
+        <View style={styles.searchField}>
+          <Ionicons name="search" size={18} color="#9CA3AF" />
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Search games"
+            placeholderTextColor="#9CA3AF"
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            autoFocus
+          />
+        </View>
+      )}
+
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <Animated.View style={[styles.header, fadeStyle]}>
-          <View style={styles.headerRow}>
-            <Pressable
-              style={styles.settingsIconButton}
-              onPress={() => router.push('/settings' as any)}
-              hitSlop={12}
-            >
-              <Ionicons name="settings-outline" size={24} color={theme.colors.text} />
-            </Pressable>
-            <View style={styles.headerLeft}>
-              <Text style={styles.title}>{t('dashboard.title')}</Text>
-              <Text style={styles.subtitle}>{t('dashboard.subtitle')}</Text>
+        {groups.map(group => {
+          const collapsed = Boolean(collapsedGroups[group.id]);
+          return (
+            <View key={group.id}>
+              <Pressable style={styles.groupHeader} onPress={() => toggleGroup(group.id)}>
+                <Text style={styles.sectionLabel}>{group.title}</Text>
+                <View style={styles.groupMeta}>
+                  <Text style={styles.groupCount}>{group.games.length}</Text>
+                  <Ionicons name={collapsed ? 'chevron-down' : 'chevron-up'} size={18} color="#A1A1AA" />
+                </View>
+              </Pressable>
+              {collapsed ? null : <View style={styles.grid}>{group.games.map(renderTile)}</View>}
             </View>
-            <Pressable
-              style={styles.joinGameButton}
-              onPress={() => {
-                if (profileUsername) setJoinPlayerName(profileUsername);
-                setShowJoinModal(true);
-              }}
-            >
-              <Text style={styles.joinGameButtonText}>{t('dashboard.joinGame')}</Text>
-            </Pressable>
-          </View>
-        </Animated.View>
+          );
+        })}
+        {groups.length === 0 && (
+          <Text style={styles.empty}>
+            {starredOnly ? 'No favorites in this collection yet. Tap the heart on a game.' : 'No games match that search.'}
+          </Text>
+        )}
+      </ScrollView>
 
-        <Modal
-          visible={showJoinModal}
-          transparent
-          animationType="fade"
-          onRequestClose={() => setShowJoinModal(false)}
-        >
-          <Pressable style={styles.modalOverlay} onPress={() => setShowJoinModal(false)}>
-            <Pressable style={styles.joinModalContent} onPress={(e) => e.stopPropagation()}>
-              <Text style={styles.joinModalTitle}>{t('dashboard.joinGame')}</Text>
-              <TextInput
-                style={styles.joinInput}
-                placeholder="Player name"
-                placeholderTextColor={theme.colors.textMuted}
-                value={joinPlayerName}
-                onChangeText={setJoinPlayerName}
-                autoCapitalize="words"
-              />
-              <TextInput
-                style={styles.joinInput}
-                placeholder="6-digit code (numbers only)"
-                placeholderTextColor={theme.colors.textMuted}
-                value={joinRoomCode}
-                onChangeText={(t) => setJoinRoomCode(t.replace(/\D/g, '').slice(0, 6))}
-                keyboardType="number-pad"
-                maxLength={6}
-                inputMode="numeric"
-              />
-              {joinError ? <Text style={styles.joinError}>{joinError}</Text> : null}
-              <Pressable
-                style={styles.joinSubmitButton}
-                onPress={async () => {
-                  const name = joinPlayerName.trim() || 'Player';
-                  const code = joinRoomCode.trim();
-                  if (!/^\d{6}$/.test(code)) {
-                    setJoinError('Enter a 6-digit code (numbers only)');
-                    return;
-                  }
-                  setJoinError(null);
-                  setJoinLoading(true);
-                  try {
-                    await Multiplayer.joinRoom(code.toUpperCase(), name);
-                    setShowJoinModal(false);
-                    setJoinPlayerName('');
-                    setJoinRoomCode('');
-                    router.push('/multiplayer-truth-or-dare' as any);
-                  } catch (e) {
-                    setJoinError(e instanceof Error ? e.message : 'Could not join');
-                  } finally {
-                    setJoinLoading(false);
-                  }
-                }}
-                disabled={joinLoading}
-              >
-                {joinLoading ? (
-                  <ActivityIndicator color="#fff" />
-                ) : (
-                  <Text style={styles.joinSubmitButtonText}>Join</Text>
-                )}
-              </Pressable>
-              <Pressable style={styles.joinCancelButton} onPress={() => setShowJoinModal(false)}>
-                <Text style={styles.joinCancelText}>{t('common.cancel')}</Text>
-              </Pressable>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.tabBar}
+        contentContainerStyle={styles.tabBarContent}
+      >
+        {SHELVES.map(item => {
+          const active = shelf === item.id;
+          return (
+            <Pressable
+              key={item.id}
+              style={[styles.tab, active && styles.tabOn]}
+              onPress={() => setShelf(item.id)}
+            >
+              <Text style={[styles.tabText, active && styles.tabTextOn]}>{item.label}</Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+
+      <Modal
+        visible={showJoinModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowJoinModal(false)}
+      >
+        <Pressable style={styles.modalOverlay} onPress={() => setShowJoinModal(false)}>
+          <Pressable style={styles.joinModalContent} onPress={(event) => event.stopPropagation()}>
+            <Text style={styles.joinModalTitle}>{t('dashboard.joinGame')}</Text>
+            <TextInput
+              style={styles.joinInput}
+              placeholder="Player name"
+              placeholderTextColor={theme.colors.textMuted}
+              value={joinPlayerName}
+              onChangeText={setJoinPlayerName}
+              autoCapitalize="words"
+            />
+            <TextInput
+              style={styles.joinInput}
+              placeholder="6-digit code (numbers only)"
+              placeholderTextColor={theme.colors.textMuted}
+              value={joinRoomCode}
+              onChangeText={(value) => setJoinRoomCode(value.replace(/\D/g, '').slice(0, 6))}
+              keyboardType="number-pad"
+              maxLength={6}
+              inputMode="numeric"
+            />
+            {joinError ? <Text style={styles.joinError}>{joinError}</Text> : null}
+            <Pressable
+              style={styles.joinSubmitButton}
+              onPress={async () => {
+                const name = joinPlayerName.trim() || 'Player';
+                const code = joinRoomCode.trim();
+                if (!/^\d{6}$/.test(code)) {
+                  setJoinError('Enter a 6-digit code (numbers only)');
+                  return;
+                }
+                setJoinError(null);
+                setJoinLoading(true);
+                try {
+                  await Multiplayer.joinRoom(code.toUpperCase(), name);
+                  setShowJoinModal(false);
+                  setJoinPlayerName('');
+                  setJoinRoomCode('');
+                  router.push('/multiplayer-truth-or-dare' as any);
+                } catch (error) {
+                  setJoinError(error instanceof Error ? error.message : 'Could not join');
+                } finally {
+                  setJoinLoading(false);
+                }
+              }}
+              disabled={joinLoading}
+            >
+              {joinLoading ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <Text style={styles.joinSubmitButtonText}>Join</Text>
+              )}
+            </Pressable>
+            <Pressable style={styles.joinCancelButton} onPress={() => setShowJoinModal(false)}>
+              <Text style={styles.joinCancelText}>{t('common.cancel')}</Text>
             </Pressable>
           </Pressable>
-        </Modal>
-
-        <Animated.View style={[styles.searchContainer, fadeStyle]}>
-          <View style={styles.searchBar}>
-            <Ionicons name="search" size={22} color="#333" style={styles.searchIcon} />
-            <TextInput
-              style={styles.searchInput}
-              placeholder={t('dashboard.searchPlaceholder')}
-              placeholderTextColor="#9CA3AF"
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-            />
-            <Pressable style={styles.filterIconButton} hitSlop={8}>
-              <Ionicons name="options-outline" size={22} color="#333" />
-            </Pressable>
-          </View>
-        </Animated.View>
-
-        <Animated.View style={[styles.categoriesContainer, fadeStyle]}>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.categoriesScroll}
-          >
-            {categoryKeys.map((category) => (
-              <Pressable
-                key={category}
-                style={[
-                  styles.categoryChip,
-                  selectedCategory === category && styles.categoryChipActive
-                ]}
-                onPress={() => setSelectedCategory(category)}
-              >
-                <Text
-                  style={[
-                    styles.categoryText,
-                    selectedCategory === category && styles.categoryTextActive
-                  ]}
-                >
-                  {categoryLabels[category]}
-                </Text>
-              </Pressable>
-            ))}
-          </ScrollView>
-        </Animated.View>
-
-        <Animated.View style={[styles.gamesContainer, scaleStyle]}>
-          {filteredGames.map((game) => {
-            const accentColor = gameColors[game.id as keyof typeof gameColors] || theme.gradients.primary[0];
-            const badge = getGameBadge(game);
-            return (
-              <Pressable
-                key={game.id}
-                style={[styles.gameCard, styles.gameCardShadow]}
-                onPress={() => handleGamePress(game.id as GameId)}
-              >
-                <View style={[styles.gameCardImageArea, { backgroundColor: accentColor }]}>
-                  <View style={styles.gameCardImagePlaceholder}>
-                    <Ionicons name="game-controller-outline" size={40} color="rgba(255,255,255,0.5)" />
-                  </View>
-                  {badge ? (
-                    <View style={[styles.gameCardBadge, badge === 'New!' ? styles.badgeNew : styles.badgeUpdated]}>
-                      <Ionicons name="sparkles" size={12} color="#fff" />
-                      <Text style={styles.gameCardBadgeText}>{badge}</Text>
-                    </View>
-                  ) : null}
-                </View>
-                <View style={[styles.gameCardTextArea, { backgroundColor: accentColor }]}>
-                  <Text style={styles.gameCardTitle} numberOfLines={1}>{game.name}</Text>
-                  <Text style={styles.gameCardDescription} numberOfLines={2}>
-                    {getGameDescription(game)}
-                  </Text>
-                </View>
-              </Pressable>
-            );
-          })}
-        </Animated.View>
-      </ScrollView>
-    </View>
+        </Pressable>
+      </Modal>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.colors.background
+    backgroundColor: '#000000'
+  },
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    paddingBottom: 12
+  },
+  settingsIconButton: {
+    padding: 4
+  },
+  joinGameButtonText: {
+    color: '#FFFFFF',
+    fontSize: 20,
+    fontWeight: '700'
+  },
+  filterRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    gap: 10,
+    marginBottom: 8
+  },
+  filterChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#1C1C1E',
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 10
+  },
+  filterChipOn: {
+    backgroundColor: '#FFFFFF'
+  },
+  filterChipText: {
+    color: '#FFFFFF',
+    fontWeight: '700',
+    fontSize: 14
+  },
+  filterChipTextOn: {
+    color: '#1A1A1A'
+  },
+  filterSpacer: {
+    flex: 1
+  },
+  searchButton: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: '#1C1C1E',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  searchButtonOn: {
+    backgroundColor: '#3F3F46'
+  },
+  playerMenu: {
+    marginHorizontal: 20,
+    marginBottom: 8,
+    backgroundColor: '#1C1C1E',
+    borderRadius: 16,
+    padding: 6
+  },
+  playerOption: {
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 12
+  },
+  playerOptionOn: {
+    backgroundColor: '#FFFFFF'
+  },
+  playerOptionText: {
+    color: '#FFFFFF',
+    fontWeight: '700'
+  },
+  playerOptionTextOn: {
+    color: '#1A1A1A'
+  },
+  searchField: {
+    marginHorizontal: 20,
+    marginBottom: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: '#1C1C1E',
+    borderRadius: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 10
+  },
+  searchInput: {
+    flex: 1,
+    color: '#FFFFFF',
+    fontSize: 16
   },
   scrollView: {
     flex: 1
   },
   scrollContent: {
-    padding: theme.spacing.lg
+    paddingHorizontal: 20,
+    paddingBottom: 96
   },
-  header: {
-    marginBottom: theme.spacing.xl
-  },
-  title: {
-    ...theme.typography.h1,
-    color: theme.colors.text,
-    marginBottom: theme.spacing.xs
-  },
-  subtitle: {
-    ...theme.typography.body,
-    color: theme.colors.textSecondary
-  },
-  searchContainer: {
-    marginBottom: theme.spacing.lg
-  },
-  searchBar: {
+  groupHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 24,
-    paddingVertical: theme.spacing.sm,
-    paddingLeft: theme.spacing.md,
-    paddingRight: theme.spacing.sm,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3
+    justifyContent: 'space-between',
+    marginTop: 18,
+    marginBottom: 12
   },
-  searchIcon: {
-    marginRight: theme.spacing.sm
-  },
-  searchInput: {
-    ...theme.typography.body,
-    flex: 1,
-    color: '#1F2937',
-    paddingVertical: theme.spacing.xs
-  },
-  filterIconButton: {
-    padding: theme.spacing.sm
-  },
-  categoriesContainer: {
-    marginBottom: theme.spacing.xl
-  },
-  categoriesScroll: {
-    paddingRight: theme.spacing.md
-  },
-  categoryChip: {
-    backgroundColor: theme.colors.card,
-    paddingHorizontal: theme.spacing.lg,
-    paddingVertical: theme.spacing.sm,
-    borderRadius: theme.borderRadius.full,
-    marginRight: theme.spacing.sm,
-    borderWidth: 1,
-    borderColor: theme.colors.border
-  },
-  categoryChipActive: {
-    backgroundColor: theme.colors.success,
-    borderColor: theme.colors.success
-  },
-  categoryText: {
-    ...theme.typography.body,
-    color: theme.colors.textSecondary,
-    fontWeight: '600'
-  },
-  categoryTextActive: {
-    color: theme.colors.background
-  },
-  gamesContainer: {
-    gap: theme.spacing.md
-  },
-  gameCard: {
+  groupMeta: {
     flexDirection: 'row',
-    borderRadius: theme.borderRadius.lg,
-    overflow: 'hidden',
-    minHeight: 120
+    alignItems: 'center',
+    gap: 6
   },
-  gameCardShadow: {
-    ...theme.shadows.lg
+  groupCount: {
+    color: '#A1A1AA',
+    fontSize: 13,
+    fontWeight: '700'
   },
-  gameCardImageArea: {
-    width: '32%',
-    minWidth: 100,
-    position: 'relative',
+  sectionLabel: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '800'
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12
+  },
+  tile: {
+    minHeight: 168,
+    borderRadius: 28,
+    padding: 16,
+    paddingRight: 48,
+    overflow: 'hidden'
+  },
+  tileTitle: {
+    color: '#1A1A1A',
+    fontSize: 22,
+    fontWeight: '800',
+    lineHeight: 26,
+    maxWidth: '78%'
+  },
+  heartButton: {
+    position: 'absolute',
+    top: 12,
+    right: 12,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255,255,255,0.72)',
     alignItems: 'center',
     justifyContent: 'center'
   },
-  gameCardImagePlaceholder: {
-    position: 'absolute'
-  },
-  gameCardTextArea: {
-    flex: 1,
-    padding: theme.spacing.md,
-    justifyContent: 'center',
-    paddingLeft: theme.spacing.lg
-  },
-  gameCardTitle: {
-    ...theme.typography.h3,
-    color: '#FFFFFF',
-    marginBottom: theme.spacing.xs
-  },
-  gameCardDescription: {
-    ...theme.typography.bodySmall,
-    color: 'rgba(255,255,255,0.95)',
-    lineHeight: 20
-  },
-  gameCardBadge: {
+  pickBadge: {
     position: 'absolute',
-    top: theme.spacing.sm,
-    left: theme.spacing.sm,
+    left: 14,
+    bottom: 14,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: theme.spacing.sm,
-    paddingVertical: 4,
-    borderRadius: 12,
-    gap: 4
+    gap: 4,
+    backgroundColor: 'rgba(255,255,255,0.78)',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 6
   },
-  badgeNew: {
-    backgroundColor: '#EAB308'
+  pickText: {
+    color: '#1A1A1A',
+    fontWeight: '700',
+    fontSize: 12
   },
-  badgeUpdated: {
-    backgroundColor: '#22C55E'
+  tileArt: {
+    position: 'absolute',
+    right: -6,
+    bottom: -8
   },
-  gameCardBadgeText: {
-    fontSize: 12,
-    fontWeight: '600',
+  empty: {
+    color: '#A1A1AA',
+    fontSize: 16,
+    lineHeight: 24,
+    marginTop: 32
+  },
+  tabBar: {
+    flexGrow: 0,
+    backgroundColor: '#000000'
+  },
+  tabBarContent: {
+    paddingHorizontal: 12,
+    paddingTop: 10,
+    paddingBottom: 18,
+    gap: 6,
+    alignItems: 'center'
+  },
+  tab: {
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 999
+  },
+  tabOn: {
+    backgroundColor: '#E879F9'
+  },
+  tabText: {
+    color: '#A1A1AA',
+    fontSize: 14,
+    fontWeight: '700'
+  },
+  tabTextOn: {
     color: '#FFFFFF'
-  },
-  headerRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start'
-  },
-  settingsIconButton: {
-    padding: theme.spacing.xs,
-    marginRight: theme.spacing.sm
-  },
-  headerLeft: {
-    flex: 1
-  },
-  joinGameButton: {
-    paddingVertical: theme.spacing.sm,
-    paddingHorizontal: theme.spacing.md,
-    borderRadius: theme.borderRadius.sm,
-    borderWidth: 1,
-    borderColor: theme.gradients.primary[0]
-  },
-  joinGameButtonText: {
-    ...theme.typography.bodySmall,
-    color: theme.gradients.primary[0],
-    fontWeight: '600'
   },
   modalOverlay: {
     flex: 1,

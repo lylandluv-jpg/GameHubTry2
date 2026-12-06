@@ -4,6 +4,7 @@ import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {GameSessionProvider} from '../src/systems/GameSessionContext';
 import {LanguageProvider} from '../src/systems/LanguageContext';
 import {UserProfileProvider} from '../src/systems/UserProfileContext';
+import {FavoritesProvider} from '../src/systems/FavoritesContext';
 
 export default function RootLayout() {
   return (
@@ -11,6 +12,7 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <LanguageProvider>
         <UserProfileProvider>
+        <FavoritesProvider>
         <GameSessionProvider>
           <Stack screenOptions={{headerShown: false}}>
           <Stack.Screen name="index" options={{headerShown: false}} />
@@ -30,6 +32,7 @@ export default function RootLayout() {
           <Stack.Screen name="result" options={{headerShown: false}} />
         </Stack>
       </GameSessionProvider>
+        </FavoritesProvider>
         </UserProfileProvider>
         </LanguageProvider>
     </SafeAreaProvider>
