@@ -17,6 +17,8 @@ import { useRouter } from 'expo-router';
 import { theme } from '../src/systems/ThemeSystem';
 import { useFadeIn } from '../src/systems/AnimationPresets';
 import { PACKS, PACK_NAMES } from '../src/games/paranoia/content';
+import { DEFAULT_SIMPLE_CHALLENGER_MODE } from '../src/setup/simpleChallengerMode';
+import { setupChipBadgeColor, setupChipContainerStyle, setupChipLabelStyle } from '../src/setup/setupChipStyles';
 
 type Mode = 'simple' | 'challenger';
 
@@ -24,7 +26,7 @@ export default function ParanoiaSetupScreen() {
   const router = useRouter();
   const { animatedStyle: fadeStyle, animate: animateFade } = useFadeIn();
   
-  const [mode, setMode] = useState<Mode | null>(null);
+  const [mode] = useState<Mode>(DEFAULT_SIMPLE_CHALLENGER_MODE);
   const [input, setInput] = useState('');
   const [players, setPlayers] = useState<string[]>([]);
   const [selectedPacks, setSelectedPacks] = useState<string[]>([]);
@@ -71,7 +73,7 @@ export default function ParanoiaSetupScreen() {
     });
   };
 
-  const isNextEnabled = mode && players.length >= 3 && selectedPacks.length > 0;
+  const isNextEnabled = players.length >= 3 && selectedPacks.length > 0;
 
   return (
     <KeyboardAvoidingView
@@ -92,50 +94,10 @@ export default function ParanoiaSetupScreen() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          {/* Mode Selection */}
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Select Mode</Text>
-            <View style={styles.modeContainer}>
-              <TouchableOpacity
-                onPress={() => setMode('simple')}
-                style={[
-                  styles.modeButton,
-                  mode === 'simple' && styles.modeButtonActive
-                ]}
-              >
-                <Text style={[
-                  styles.modeButtonText,
-                  mode === 'simple' && styles.modeButtonTextActive
-                ]}>
-                  Simple
-                </Text>
-                <Text style={styles.modeDescription}>
-                  Add players on single device
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                onPress={() => setMode('challenger')}
-                style={[
-                  styles.modeButton,
-                  mode === 'challenger' && styles.modeButtonActive
-                ]}
-              >
-                <Text style={[
-                  styles.modeButtonText,
-                  mode === 'challenger' && styles.modeButtonTextActive
-                ]}>
-                  Challenger
-                </Text>
-                <Text style={styles.modeDescription}>
-                  Competitive mode with challenges
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </View>
+          {/* Mode selection hidden — defaults to simple */}
 
           {/* Player Input */}
-          {mode && (
+          {(
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>Add Players</Text>
               <View style={styles.inputContainer}>
@@ -193,16 +155,9 @@ export default function ParanoiaSetupScreen() {
                     <TouchableOpacity
                       key={packName}
                       onPress={() => togglePack(packName)}
-                      style={[
-                        styles.packButton,
-                        { borderColor: pack.accentColor },
-                        isSelected && { backgroundColor: pack.accentColor + '30' }
-                      ]}
+                      style={[styles.packButton, setupChipContainerStyle(isSelected, pack.accentColor)]}
                     >
-                      <Text style={[
-                        styles.packButtonText,
-                        isSelected && { color: pack.accentColor }
-                      ]}>
+                      <Text style={[styles.packButtonText, setupChipLabelStyle(isSelected, pack.accentColor)]}>
                         {pack.name}
                       </Text>
                       {pack.warning && (

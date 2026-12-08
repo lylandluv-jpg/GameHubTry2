@@ -18,6 +18,8 @@ import { useFadeIn } from '../src/systems/AnimationPresets';
 import { useGameSession } from '../src/systems/GameSessionContext';
 import { PlayerSystem } from '../src/systems/PlayerSystem';
 import AnimatedButton from '../src/components/AnimatedButton';
+import { DEFAULT_SIMPLE_CHALLENGER_MODE, SIMPLE_CHALLENGER_MODE_UI_ENABLED } from '../src/setup/simpleChallengerMode';
+import { setupChipBadgeColor, setupChipContainerStyle, setupChipLabelStyle } from '../src/setup/setupChipStyles';
 import PlayerChips from '../src/components/PlayerChips';
 
 type GameMode = 'simple' | 'challenger';
@@ -35,7 +37,7 @@ export default function ThisOrThatSetupScreen() {
   const { session, setSession, addPlayer, removePlayer, setSelectedGameId, setSelectedMode, selectedCategories, setSelectedCategories } = useGameSession();
   const { animatedStyle: fadeStyle, animate: animateFade } = useFadeIn();
 
-  const [selectedMode, setSelectedModeState] = useState<GameMode | null>(null);
+  const [selectedMode, setSelectedModeState] = useState<GameMode>(DEFAULT_SIMPLE_CHALLENGER_MODE);
   const [playerName, setPlayerName] = useState('');
 
   useEffect(() => {
@@ -90,19 +92,7 @@ export default function ThisOrThatSetupScreen() {
   };
 
   const handleNext = () => {
-    if (!selectedMode) {
-      Alert.alert('Error', 'Please select a game mode');
-      return;
-    }
-
-    if (selectedMode === 'challenger') {
-      if (!session || session.players.length < 2) {
-        Alert.alert('Error', 'Challenger mode requires at least 2 players');
-        return;
-      }
-    }
-
-    if (selectedCategories.length === 0) {
+if (selectedCategories.length === 0) {
       Alert.alert('Error', 'Please select at least one category');
       return;
     }
@@ -121,8 +111,7 @@ export default function ThisOrThatSetupScreen() {
     router.push('/this-or-that' as any);
   };
 
-  const canProceed = selectedMode !== null && selectedCategories.length > 0 && 
-    (selectedMode === 'simple' || (session && session.players.length >= 2));
+  const canProceed = selectedCategories.length > 0;
 
   return (
     <View style={styles.container}>
@@ -136,7 +125,9 @@ export default function ThisOrThatSetupScreen() {
           <Text style={styles.subtitle}>Configure your game</Text>
         </Animated.View>
 
-        {/* Mode Selection */}
+        {SIMPLE_CHALLENGER_MODE_UI_ENABLED && (
+
+
         <Animated.View style={[styles.section, fadeStyle]}>
           <Text style={styles.sectionTitle}>Select Mode</Text>
           <View style={styles.modeContainer}>
@@ -170,9 +161,10 @@ export default function ThisOrThatSetupScreen() {
             </TouchableOpacity>
           </View>
         </Animated.View>
+        )}
 
         {/* Player Addition (only for Challenger) */}
-        {selectedMode === 'challenger' && (
+        {SIMPLE_CHALLENGER_MODE_UI_ENABLED && selectedMode === 'challenger' && (
           <Animated.View style={[styles.section, fadeStyle]}>
             <Text style={styles.sectionTitle}>Add Players</Text>
             <View style={styles.playerInputContainer}>
@@ -213,7 +205,7 @@ export default function ThisOrThatSetupScreen() {
                 key={category.id}
                 style={[
                   styles.categoryButton,
-                  selectedCategories.includes(category.id) && styles.categoryButtonActive
+                  setupChipContainerStyle(selectedCategories.includes(category.id))
                 ]}
                 onPress={() => handleCategoryToggle(category.id)}
               >
@@ -221,7 +213,7 @@ export default function ThisOrThatSetupScreen() {
                   <View style={styles.categoryHeader}>
                     <Text style={[
                       styles.categoryButtonText,
-                      selectedCategories.includes(category.id) && styles.categoryButtonTextActive
+                      setupChipLabelStyle(selectedCategories.includes(category.id))
                     ]}>
                       {category.name}
                     </Text>

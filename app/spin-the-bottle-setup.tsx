@@ -18,6 +18,7 @@ import { useFadeIn } from '../src/systems/AnimationPresets';
 import { useGameSession } from '../src/systems/GameSessionContext';
 import { PlayerSystem } from '../src/systems/PlayerSystem';
 import AnimatedButton from '../src/components/AnimatedButton';
+import { setupChipBadgeColor, setupChipContainerStyle, setupChipLabelStyle } from '../src/setup/setupChipStyles';
 import PlayerChips from '../src/components/PlayerChips';
 
 const PACKS = [
@@ -160,22 +161,17 @@ export default function SpinTheBottleSetupScreen() {
             {PACKS.map((pack) => (
               <TouchableOpacity
                 key={pack.id}
-                style={[
-                  styles.packButton,
-                  selectedPacks.includes(pack.id) && styles.packButtonActive,
-                  { borderColor: pack.color }
-                ]}
+                style={[styles.packButton, setupChipContainerStyle(selectedPacks.includes(pack.id), pack.color)]}
                 onPress={() => handlePackToggle(pack.id)}
               >
-                <Text style={[
-                  styles.packButtonText,
-                  selectedPacks.includes(pack.id) && { color: pack.color }
-                ]}>
+                <Text style={[styles.packButtonText, setupChipLabelStyle(selectedPacks.includes(pack.id), pack.color)]}>
                   {pack.name}
                 </Text>
-                {pack.warning && (
+                {selectedPacks.includes(pack.id) ? (
+                  <Text style={[styles.packBadge, { color: setupChipBadgeColor(true, pack.color) }]}>✓</Text>
+                ) : pack.warning ? (
                   <Text style={styles.packWarning}>⚠️</Text>
-                )}
+                ) : null}
               </TouchableOpacity>
             ))}
           </ScrollView>
@@ -266,6 +262,11 @@ const styles = StyleSheet.create({
     ...theme.typography.body,
     color: theme.colors.text,
     fontWeight: '600'
+  },
+  packBadge: {
+    fontSize: 14,
+    marginTop: 2,
+    fontWeight: '700'
   },
   packWarning: {
     fontSize: 10,

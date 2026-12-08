@@ -16,6 +16,7 @@ import { theme } from '../src/systems/ThemeSystem';
 import { useFadeIn } from '../src/systems/AnimationPresets';
 import { useGameSession } from '../src/systems/GameSessionContext';
 import AnimatedButton from '../src/components/AnimatedButton';
+import { setupChipBadgeColor, setupChipContainerStyle, setupChipLabelStyle } from '../src/setup/setupChipStyles';
 
 const CATEGORIES = [
   { id: 'General Knowledge', name: 'General Knowledge', color: '#E74C3C' },
@@ -88,15 +89,14 @@ export default function InfoVsInfoXSetupScreen() {
                 key={category.id}
                 style={[
                   styles.categoryButton,
-                  selectedCategory === category.id && styles.categoryButtonActive,
-                  { borderColor: category.color }
+                  setupChipContainerStyle(selectedCategory === category.id, category.color)
                 ]}
                 onPress={() => handleCategorySelect(category.id)}
               >
                 <Text
                   style={[
                     styles.categoryButtonText,
-                    selectedCategory === category.id && { color: category.color }
+                    setupChipLabelStyle(selectedCategory === category.id, category.color)
                   ]}
                 >
                   {category.name}

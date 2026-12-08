@@ -18,6 +18,8 @@ import { useFadeIn } from '../src/systems/AnimationPresets';
 import { useGameSession } from '../src/systems/GameSessionContext';
 import { PlayerSystem } from '../src/systems/PlayerSystem';
 import AnimatedButton from '../src/components/AnimatedButton';
+import { DEFAULT_SIMPLE_CHALLENGER_MODE, SIMPLE_CHALLENGER_MODE_UI_ENABLED } from '../src/setup/simpleChallengerMode';
+import { setupChipBadgeColor, setupChipContainerStyle, setupChipLabelStyle } from '../src/setup/setupChipStyles';
 import PlayerChips from '../src/components/PlayerChips';
 
 type GameMode = 'simple' | 'challenger';
@@ -35,7 +37,7 @@ export default function GuessTheEmojiSetupScreen() {
   const { session, setSession, addPlayer, removePlayer, setSelectedGameId, setSelectedMode, setSelectedCategories } = useGameSession();
   const { animatedStyle: fadeStyle, animate: animateFade } = useFadeIn();
 
-  const [selectedMode, setSelectedModeState] = useState<GameMode | null>(null);
+  const [selectedMode, setSelectedModeState] = useState<GameMode>(DEFAULT_SIMPLE_CHALLENGER_MODE);
   const [playerName, setPlayerName] = useState('');
   const [selectedCategoriesState, setSelectedCategoriesState] = useState<string[]>([]);
 
@@ -91,19 +93,7 @@ export default function GuessTheEmojiSetupScreen() {
   };
 
   const handleNext = () => {
-    if (!selectedMode) {
-      Alert.alert('Error', 'Please select a game mode');
-      return;
-    }
-
-    if (selectedMode === 'challenger') {
-      if (!session || session.players.length < 2) {
-        Alert.alert('Error', 'Challenger mode requires at least 2 players');
-        return;
-      }
-    }
-
-    if (selectedCategoriesState.length === 0) {
+if (selectedCategoriesState.length === 0) {
       Alert.alert('Error', 'Please select at least one category');
       return;
     }
@@ -122,9 +112,8 @@ export default function GuessTheEmojiSetupScreen() {
     router.push('/guess-the-emoji' as any);
   };
 
-  const canProceed = selectedMode !== null && 
-    selectedCategoriesState.length > 0 &&
-    (selectedMode === 'simple' || (session && session.players.length >= 2));
+  const canProceed = 
+    selectedCategoriesState.length > 0;
 
   return (
     <View style={styles.container}>
@@ -138,7 +127,9 @@ export default function GuessTheEmojiSetupScreen() {
           <Text style={styles.subtitle}>Configure your game</Text>
         </Animated.View>
 
-        {/* Mode Selection */}
+        {SIMPLE_CHALLENGER_MODE_UI_ENABLED && (
+
+
         <Animated.View style={[styles.section, fadeStyle]}>
           <Text style={styles.sectionTitle}>Select Mode</Text>
           <View style={styles.modeContainer}>
@@ -172,9 +163,10 @@ export default function GuessTheEmojiSetupScreen() {
             </TouchableOpacity>
           </View>
         </Animated.View>
+        )}
 
         {/* Player Addition (only for Challenger) */}
-        {selectedMode === 'challenger' && (
+        {SIMPLE_CHALLENGER_MODE_UI_ENABLED && selectedMode === 'challenger' && (
           <Animated.View style={[styles.section, fadeStyle]}>
             <Text style={styles.sectionTitle}>Add Players</Text>
             <View style={styles.playerInputContainer}>
@@ -216,14 +208,19 @@ export default function GuessTheEmojiSetupScreen() {
                 key={category.id}
                 style={[
                   styles.categoryButton,
-                  selectedCategoriesState.includes(category.id) && styles.categoryButtonActive,
-                  { borderColor: category.color }
+                  setupChipContainerStyle(
+                    selectedCategoriesState.includes(category.id),
+                    category.color
+                  )
                 ]}
                 onPress={() => handleCategoryToggle(category.id)}
               >
                 <Text style={[
                   styles.categoryButtonText,
-                  selectedCategoriesState.includes(category.id) && { color: category.color }
+                  setupChipLabelStyle(
+                    selectedCategoriesState.includes(category.id),
+                    category.color
+                  )
                 ]}>
                   {category.name}
                 </Text>

@@ -19,6 +19,8 @@ import { useFadeIn } from '../src/systems/AnimationPresets';
 import { useGameSession } from '../src/systems/GameSessionContext';
 import { PlayerSystem } from '../src/systems/PlayerSystem';
 import AnimatedButton from '../src/components/AnimatedButton';
+import { DEFAULT_SIMPLE_CHALLENGER_MODE, SIMPLE_CHALLENGER_MODE_UI_ENABLED } from '../src/setup/simpleChallengerMode';
+import { setupChipBadgeColor, setupChipContainerStyle, setupChipLabelStyle } from '../src/setup/setupChipStyles';
 import PlayerChips from '../src/components/PlayerChips';
 
 type GameMode = 'simple' | 'challenger';
@@ -38,7 +40,7 @@ export default function WouldYouRatherSetupScreen() {
   const { session, setSession, addPlayer, removePlayer, setSelectedGameId, setSelectedMode } = useGameSession();
   const { animatedStyle: fadeStyle, animate: animateFade } = useFadeIn();
 
-  const [selectedMode, setSelectedModeState] = useState<GameMode | null>(null);
+  const [selectedMode, setSelectedModeState] = useState<GameMode>(DEFAULT_SIMPLE_CHALLENGER_MODE);
   const [playerName, setPlayerName] = useState('');
   const [selectedPack, setSelectedPack] = useState<string | null>(null);
   const [showCustomModal, setShowCustomModal] = useState(false);
@@ -115,19 +117,7 @@ export default function WouldYouRatherSetupScreen() {
   };
 
   const handleNext = () => {
-    if (!selectedMode) {
-      Alert.alert('Error', 'Please select a game mode');
-      return;
-    }
-
-    if (selectedMode === 'challenger') {
-      if (!session || session.players.length < 2) {
-        Alert.alert('Error', 'Challenger mode requires at least 2 players');
-        return;
-      }
-    }
-
-    if (!selectedPack) {
+if (!selectedPack) {
       Alert.alert('Error', 'Please select a pack');
       return;
     }
@@ -141,8 +131,7 @@ export default function WouldYouRatherSetupScreen() {
     router.push('/would-you-rather' as any);
   };
 
-  const canProceed = selectedMode !== null && selectedPack !== null && 
-    (selectedMode === 'simple' || (session && session.players.length >= 2));
+  const canProceed = selectedPack !== null;
 
   return (
     <View style={styles.container}>
@@ -156,7 +145,9 @@ export default function WouldYouRatherSetupScreen() {
           <Text style={styles.subtitle}>Configure your game</Text>
         </Animated.View>
 
-        {/* Mode Selection */}
+        {SIMPLE_CHALLENGER_MODE_UI_ENABLED && (
+
+
         <Animated.View style={[styles.section, fadeStyle]}>
           <Text style={styles.sectionTitle}>Select Mode</Text>
           <View style={styles.modeContainer}>
@@ -190,9 +181,10 @@ export default function WouldYouRatherSetupScreen() {
             </TouchableOpacity>
           </View>
         </Animated.View>
+        )}
 
         {/* Player Addition (only for Challenger) */}
-        {selectedMode === 'challenger' && (
+        {SIMPLE_CHALLENGER_MODE_UI_ENABLED && selectedMode === 'challenger' && (
           <Animated.View style={[styles.section, fadeStyle]}>
             <Text style={styles.sectionTitle}>Add Players</Text>
             <View style={styles.playerInputContainer}>
@@ -240,22 +232,17 @@ export default function WouldYouRatherSetupScreen() {
             {PACKS.map((pack) => (
               <TouchableOpacity
                 key={pack.id}
-                style={[
-                  styles.packButton,
-                  selectedPack === pack.id && styles.packButtonActive,
-                  { borderColor: pack.color }
-                ]}
+                style={[styles.packButton, setupChipContainerStyle(selectedPack === pack.id, pack.color)]}
                 onPress={() => handlePackToggle(pack.id)}
               >
-                <Text style={[
-                  styles.packButtonText,
-                  selectedPack === pack.id && { color: pack.color }
-                ]}>
+                <Text style={[styles.packButtonText, setupChipLabelStyle(selectedPack === pack.id, pack.color)]}>
                   {pack.name}
                 </Text>
-                {pack.warning && (
+                {selectedPacks.includes(pack.id) ? (
+                  <Text style={[styles.packBadge, { color: setupChipBadgeColor(true, pack.color) }]}>✓</Text>
+                ) : pack.warning ? (
                   <Text style={styles.packWarning}>⚠️</Text>
-                )}
+                ) : null}
               </TouchableOpacity>
             ))}
           </ScrollView>
@@ -480,6 +467,11 @@ const styles = StyleSheet.create({
     ...theme.typography.body,
     color: theme.colors.text,
     fontWeight: '600'
+  },
+  packBadge: {
+    fontSize: 14,
+    marginTop: 2,
+    fontWeight: '700'
   },
   packWarning: {
     fontSize: 10,
